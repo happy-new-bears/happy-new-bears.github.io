@@ -1,8 +1,8 @@
 const papers=window.HAN_PAPERS;
 const items=[
- ['Birmingham','brum',-7],['Singapore','smu',5],['Experience','experience',-5],
- ['Research','research',5],['Publications','papers',-4],['Teaching','teaching',6],
- ['Service','service',-4],['Dance','dance',6],['Contact','contact',-6]
+ ['Birmingham','brum',-7],['Singapore','smu',5],['Hangzhou','zju',-5],
+ ['Research','research',5],['Papers','papers',-4],['Teaching','teaching',6],
+ ['Service','service',-4],['Beyond Research','dance',6],['Contact','contact',-6]
 ];
 const projects=[
  ['3D dance','Music-driven 3D dance',papers[0].items[0],'A genre-aware mixture of experts keeps the dance in style as the music changes. On FineDance, a five-way classifier recognised the target style in <b>77.25%</b> of generated dances.','Genre-aware motion generation'],

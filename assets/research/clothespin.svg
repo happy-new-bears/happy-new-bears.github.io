@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="80" viewBox="0 0 30 80" fill="none">
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2=".12">
+      <stop stop-color="#e7a158"/>
+      <stop offset=".14" stop-color="#ffcf84"/>
+      <stop offset=".48" stop-color="#f9c278"/>
+      <stop offset=".86" stop-color="#edb063"/>
+      <stop offset="1" stop-color="#d3924f"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#eab269"/>
+      <stop offset=".46" stop-color="#aa642f"/>
+      <stop offset=".55" stop-color="#975025"/>
+      <stop offset="1" stop-color="#d79852"/>
+    </linearGradient>
+    <linearGradient id="steel" x1=".22" y1="0" x2=".66" y2="1">
+      <stop stop-color="#566060"/>
+      <stop offset=".22" stop-color="#f6eee0"/>
+      <stop offset=".42" stop-color="#b2b6af"/>
+      <stop offset=".68" stop-color="#667578"/>
+      <stop offset="1" stop-color="#bdc0b6"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#788584"/>
+      <stop offset=".28" stop-color="#f0f1df"/>
+      <stop offset=".5" stop-color="#babfb5"/>
+      <stop offset="1" stop-color="#526165"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Fixed jaw and the narrow opening between the two handles. -->
+    <path d="M17 37 21.7 2.9Q22 1.4 24 1.8l4.4 1.1q1 .3.9 2L27 36l-.3 6.2 1.1 33q0 1.7-1.7 2l-9.7 1.5Z" fill="url(#edge)" stroke="#8d502a" stroke-width="1.1"/>
+    <path d="m22 3.2 5.9 1.2-2.1 28.7-6.6-1.4Z" fill="#f0b76b"/>
+    <path d="M22.6 3.2 28 4.3M24.4 7.6l-1.7 18" stroke="#ffe1a0" stroke-width="1.15"/>
+    <path d="M19 29.5 22 12l-.7 18.4 3.4 11.5-1.8 9.4q5.5 5.1.2 10.3l1.4 14.6-6.3 1.6Z" fill="#754321"/>
+    <path d="m19.7 49.2 4.2-.6q-1.8 5.1 1.9 6.6l.4 4.3-4.8 1.7Z" fill="#4c3527"/>
+    <!-- Bevel on the movable jaw. -->
+    <path d="M14 .8 19.6 2q1.2.4 1.2 2l1 27.5q-2.2 3.2 1.2 8.8l.9 9.8q-5.4 4.9.4 10.2l.6 15.6q0 1.2-1.1 1.5l-5.2 1.7-5.6-9Z" fill="url(#edge)" stroke="#93542c" stroke-width="1.05"/>
+    <path d="m18.2 5.7 1.4 22M21.4 62l.5 11.8" stroke="#f2be7b" stroke-width=".8"/>
+    <!-- Birch face. -->
+    <path d="M2.4 1.1 14.6.6q1.4 0 1.6 1.5L18 31l-1 4 1.6 6 1.6 35.6q.1 2-1.8 2.3l-13.2.5q-1.8 0-1.9-1.8L.7 3Q.6 1.2 2.4 1.1Z" fill="url(#front)" stroke="#aa662f" stroke-width="1.1"/>
+    <path d="M2.1 3.4q.1-1 1-1l11.5-.5M2.4 5l.9 25M3.8 43.1 5.1 76.4" stroke="#ffe6a7" stroke-width="1.3"/>
+    <path d="m5 77.9 13.2-.7M15.6 6l1 22.3M17.9 47.2l1 26.4" stroke="#ba753a" stroke-width=".8"/>
+    <g stroke="#a35b26" opacity=".42" stroke-width=".68">
+      <path d="M6.3 4.3Q5.6 13 7.6 20T9 31m.3-23.4q-.2 13.1 2 18.6M13 3.9l.8 15.2M7 47.8q-.4 4.2 1.3 12.7t.6 14.6m4.5-31.4q-.9 6.2.3 10.5t1.7 14.2M11 56l1.2 16"/>
+    </g>
+    <!-- Flat wire seat, spring turns and axle. -->
+    <path d="m2.4 29.7 14.9-.7 3.7 2.2-.3 5.5-3.5-2.5-14.6.7Z" fill="#945229"/>
+    <path d="m2.8 34.3 13.5-.7q4.2-.2 5.4 3.5l-1.4 4.5-17.1 1Z" fill="#854924" opacity=".58"/>
+    <path d="M4.3 34.3 21 33.1l.5 7.9-16.8.9q-2.4-3.2-.4-7.6Z" fill="#424c4b" stroke="#424441"/>
+    <g fill="url(#wire)" stroke="#545b58" stroke-width=".72">
+      <path d="M4.8 34.1 8.5 34q-1.5 4 .5 7.8l-3.8.2q-2.3-3.8-.4-7.9Z"/>
+      <path d="m9.1 33.8 3.8-.1q-1.4 4 .4 7.8l-3.8.2q-2.1-3.7-.4-7.9Z"/>
+      <path d="m13.5 33.6 3.8-.2q-1.5 4.1.4 7.9l-3.8.2q-2.1-3.7-.4-7.9Z"/>
+      <path d="m17.9 33.3 3.2-.2.5 7.9-3.3.3q-1.9-3.9-.4-8Z"/>
+    </g>
+    <path d="m2.6 30 14.7-.7q4.9-.1 6 5.6l-3.5 1.5q-.5-4.2-3-4.1l-14 .7q-1.5-1.2-.2-3Z" fill="url(#wire)" stroke="#545954" stroke-width=".9"/>
+    <ellipse cx="22" cy="37.2" rx="5.2" ry="5.7" fill="url(#steel)" stroke="#474b47" stroke-width="1.2"/>
+    <ellipse cx="22.2" cy="37.3" rx="2.45" ry="2.8" fill="#563e2b" stroke="#535b55" stroke-width=".9"/>
+    <path d="M18.5 36q.7-3.2 3.9-3.1" stroke="#fff7d9" stroke-width=".95"/>
+  </g>
+</svg>

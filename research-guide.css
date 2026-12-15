@@ -1,0 +1,88 @@
+#research.paged .researchLayout{padding-block:clamp(6px,2dvh,19px)}
+@media(max-width:680px){
+ #research .rowHead{gap:4px}
+ #research .rowHead h2{font-size:clamp(18px,5.4vw,23px)}
+ #research .rowHead>a{font-size:clamp(11px,3.2vw,13px)}
+}
+@media(max-width:360px){
+ #research .rowHead h2{font-size:17px}
+ #research .rowHead>a{font-size:10px}
+}
+
+/* A guide whose question follows the visitor's current project. */
+.studyBear{position:relative;aspect-ratio:1;pointer-events:none;user-select:none;flex:none}
+.studyBear :is(canvas,img,svg){position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.studyBear:not(.ready) canvas,.studyBear.ready:not(.playing) img,.studyBear.playing canvas{display:none}
+#research .rowHead h2{position:relative}
+#research .rowHead{min-height:clamp(52px,7.7dvh,80px);margin-bottom:clamp(9px,1.55dvh,16px)}
+#research .paperGuide{
+ display:flex;align-items:center;gap:clamp(10px,1.2vw,16px);
+ margin-right:auto;margin-left:clamp(9px,1.6vw,27px);min-width:0;
+}
+.speakerStack{width:clamp(58px,8.6dvh,84px);aspect-ratio:1;display:grid;flex-shrink:0}
+.avatar{display:block;width:100%;align-self:end;grid-area:1/1}
+.avatar.bear1{transform-origin:center bottom}
+.avatar.bear2{clip-path:inset(0 0 0 round 10% 10% 24% 24%)}
+.studyBear.avatar.turnReady canvas{display:block}
+.studyBear.avatar.turnReady img{display:none}
+.guideQuestion{
+ display:block;position:relative;border-radius:19px 19px 19px 8px;color:var(--fg);background:var(--bubble,#e8f5f0);
+ padding:.76em 1.2em;font:760 clamp(15px,1.3vw,18px)/1.33 Nunito,sans-serif;
+ letter-spacing:-.012em;text-wrap:balance
+}
+.guideQuestion::before{
+ content:'';position:absolute;left:-13px;bottom:5px;width:19px;height:17px;
+ background:inherit;clip-path:polygon(100% 0,73% 21%,48% 51%,0 82%,21% 91%,55% 90%,100% 80%);
+}
+#research .venue{position:relative;isolation:isolate}
+#research .venue::before{
+ content:'';position:absolute;inset:-3px -6px;z-index:-1;border-radius:6px;
+ background:#e3f3ed;opacity:0;transition:opacity .16s
+}
+#research article.listening .venue::before{opacity:1}
+#research .studyText h3 a:hover{color:inherit;text-decoration:underline;text-underline-offset:.14em}
+
+/* The only coloured shadow belongs to the project the visitor is exploring. */
+#research #studies article{position:relative;isolation:isolate}
+#research #studies article::before{
+ content:'';position:absolute;z-index:-1;pointer-events:none;
+ inset:clamp(5px,1dvh,10px) clamp(-12px,-.9vw,-6px);
+ border-radius:15px;background:white;opacity:0;
+ box-shadow:0 4px 16px 1px var(--bubble),0 2px 6px -3px #334e4836;
+ transition:opacity .18s ease-out
+}
+@media(any-hover:hover){
+ #research #studies article.listening:hover::before{opacity:1}
+}
+#research #studies article.listening:has(:focus-visible)::before{opacity:1}
+
+@media (min-width:871px) and (max-height:790px){
+ #research .researchLayout{padding:12px 0}
+ #research #studies article{padding:14px 0}
+ #research .rowHead{margin-bottom:8px;min-height:54px}
+ .speakerStack{width:54px}
+}
+@media(max-width:915px){
+ #research .rowHead{flex-wrap:wrap}
+ #research .paperGuide{order:5;width:100%;margin:4px 0 0;justify-content:center}
+ #research .rowHead{min-height:0}
+ .speakerStack{width:58px}
+ .guideQuestion{padding:.65em .98em;border-radius:16px 16px 16px 6px;font-size:15px}
+}
+@media(max-width:700px){
+ #research .paperGuide{gap:11px;margin-top:7px;justify-content:start}
+ .guideQuestion{font-size:clamp(13px,3.9vw,15.5px);padding:.6em .92em}
+ #research.paged .artwork{max-width:min(100%,37dvh);height:auto;aspect-ratio:1.85;align-self:center}
+ #research.paged .artwork:has(.demoPanel){aspect-ratio:auto}
+ #research.paged .artwork:has(.scav){max-width:min(100%,31dvh)}
+}
+@media(max-height:690px) and (max-width:700px){
+ #research .researchLayout{padding:7px 0}
+ #research .rowHead{margin-bottom:3px}
+ .speakerStack{width:43px}
+ #research .paperGuide{margin-top:0}
+ .guideQuestion{font-size:13px;padding:.5em .88em}
+ #research.paged .artwork{max-width:min(100%,30dvh)}
+ #research.paged .artwork:has(.demoPanel){max-width:min(100%,28dvh)}
+ #research.paged .artwork:has(.scav){max-width:min(100%,23dvh)}
+}

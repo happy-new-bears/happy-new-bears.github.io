@@ -46,9 +46,10 @@
     return row;
   }
 
-  let resize;
+  let resize, refitFonts;
   window.renderRecords = function renderRecords() {
     resize?.disconnect();
+    if (refitFonts) document.fonts.removeEventListener('loadingdone', refitFonts);
     const root = document.getElementById('records');
     const groups = window.HAN_PAPERS;
     const library = el('section', 'rec-library');
@@ -119,21 +120,43 @@
       list.classList.toggle('rec-scroll', rows.length === 1 && list.scrollHeight > list.clientHeight);
     }
 
+    function fitIndex() {
+      library.classList.add('rec-fitted');
+      library.style.setProperty('--rec-extra', '0px');
+      const last = sections[sections.length - 1];
+      function remaining(scale) {
+        library.style.setProperty('--rec-scale', scale);
+        return list.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom;
+      }
+      // Measure the final row rather than scrollHeight, which includes unused space.
+      let low = 0;
+      let high = 1;
+      if (remaining(low) < 0) return;
+      if (remaining(high) >= 1) low = high;
+      else for (let i = 0; i < 8; i++) {
+        const mid = (low + high) / 2;
+        if (remaining(mid) >= 1) low = mid;
+        else high = mid;
+      }
+      // A title wrapping onto a second line may leave room between size steps.
+      const extra = Math.min(16, Math.max(0, remaining(low) - 1) / (2 * entries.length));
+      library.style.setProperty('--rec-extra', extra + 'px');
+    }
+
     function layout(reset = false) {
       if (!library.offsetWidth || !library.offsetHeight) return;
       const first = reset ? null : pages[current]?.[0];
       const filtered = entries.filter(row => select.value === 'all' || row.parentNode.id === select.value);
       pager.hidden = true;
       list.classList.remove('rec-scroll');
-      library.classList.remove('rec-compact');
+      library.classList.remove('rec-fitted');
       display(filtered);
-      if (list.clientWidth >= 880 && list.scrollHeight > list.clientHeight) {
-        library.classList.add('rec-compact');
-      }
+      list.scrollTop = 0;
+      if (select.value === 'all' && getComputedStyle(library).getPropertyValue('--rec-columns').trim() === '3') fitIndex();
       pages = [filtered];
       if (list.scrollHeight > list.clientHeight) {
         // Measure whole citations with their real section headings, links and fonts.
-        library.classList.remove('rec-compact');
+        library.classList.remove('rec-fitted');
         pager.hidden = false;
         pages = [[]];
         for (const row of filtered) {
@@ -175,7 +198,9 @@
     }, { passive: true });
     resize = new ResizeObserver(() => layout());
     resize.observe(library);
-    document.fonts.ready.then(() => layout());
+    refitFonts = () => layout();
+    document.fonts.addEventListener('loadingdone', refitFonts);
+    document.fonts.ready.then(refitFonts);
     layout();
   };
 })();

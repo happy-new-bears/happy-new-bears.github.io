@@ -24,7 +24,10 @@ window.fitEntries=function(root,selector){
    prev.disabled=n===0;next.disabled=n===pages.length-1;
    label.textContent='Page '+(n+1)+' of '+pages.length;
    root.scrollTop=0;
-   if(studies)window.refreshStudy?.();
+   if(studies){
+     window.refreshStudy?.();
+     root.dispatchEvent(new CustomEvent('studypage',{detail:{index:items.indexOf(pages[n][0]),single:pages[n].length===1}}));
+   }
  }
  function layoutPages(focus){
    if(root.hidden||!root.clientHeight)return;
@@ -62,6 +65,7 @@ window.fitEntries=function(root,selector){
      e.preventDefault();turn(page+(e.key==='ArrowRight'?1:-1));
    }
  });
+ if(studies)root.addEventListener('studyfit',()=>layoutPages());
  const observer=new ResizeObserver(()=>layoutPages());
  observer.observe(root);
  document.fonts.ready.then(()=>layoutPages());

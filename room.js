@@ -1,9 +1,13 @@
 'use strict';
 const $=selector=>document.querySelector(selector), $$=selector=>Array.from(document.querySelectorAll(selector));
 const field=$('.magnetField'), rack=$('#miniShelf'), front=$('#front'), app=$('.appliance');
- const selected=[0,1,2,3,4,7];
- const names=['Birmingham','Singapore','Experience','Research','Papers','Beyond Research'];
- field.innerHTML=selected.map((i,j)=>`<button data-show="${items[i][1]}" class="magnet" style="--a:${items[i][2]}deg">${token(i)}<em>${names[j]}</em></button>`).join('');
+const selected=[0,1,2,3,4,7];
+field.innerHTML=selected.map(i=>{
+ const [name,id,angle]=items[i];
+ const school=document.querySelector('#experience #'+id+' h4')?.textContent;
+ const description=school?` title="${school}" aria-label="${name} · ${school}"`:'';
+ return `<button data-show="${id}" class="magnet" style="--a:${angle}deg"${description}>${token(i)}<em>${name}</em></button>`;
+}).join('');
 rack.innerHTML=`<div class="miniHeader"><strong>Project shelf</strong><button id="shut">← Close door</button></div><div class="bottles">${projects.map(([tag,name,p],i)=>`<a href="${p.links[0][1]}" target="_blank" rel="noopener noreferrer" title="${name}">${product(i)}<strong>${tag}</strong><span>${p.venue}</span></a>`).join('')}</div>`;
 
 window.openDoor=function(show){
@@ -20,17 +24,16 @@ const pages=[
  ['publications','Publications','Papers',4],['experience','Experience','Experience',2],
  ['dance','Beyond Research','Beyond Research',7]
 ];
-const house=`<svg class="house" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 17v19h26V17L20 6Z" fill="#fff5d6" stroke="#85412c" stroke-width="1.5"/><path fill="#c16145" stroke="#85412c" stroke-width="1.4" d="M3 18 18.5 4Q20 2 22 4L37 18 34 22 20 9 6 22Z"/><path fill="#4f897a" stroke="#234c46" stroke-width="1.4" d="M16 36V23q4-4 8 0v13Z"/><circle cx="20" cy="15.5" r="2.8" fill="#dd9246"/></svg>`;
+const house='<img class="house" width="30" height="30" src="assets/house.webp" alt="" draggable="false">';
 const ext=(text,href)=>`<a target="_blank" rel="noopener noreferrer" href="${href}">${text}&nbsp;↗</a>`;
 $('#dock').innerHTML=pages.map(([id,title,short,icon])=>`<a href="#${id}" aria-label="${title}">${icon===null?house:token(icon)}<span class="long">${title}</span><span class="short">${short}</span></a>`).join('');
 $('#quickPages').innerHTML=pages.map(([id,title])=>`<a href="#${id}">${title}</a>`).join('');
 $('#quickPages').insertAdjacentHTML('beforeend','<a href="#dance/gallery">Gallery</a><a href="#dance/visitors">Visitor map</a>');
 $('#quickProfiles').innerHTML=$$('.profiles a:not(.write)').map(a=>a.outerHTML).join('');
-const tones=['#a84323','#135782','#735796','#126a54'];
-$('#previews').innerHTML=projects.map(([tag,name,p],i)=>`<a href="#research/${i}" class="story" style="--tone:${tones[i]}"><span class="postcardImg art${i}"></span><span class="storyLabel"><b>${p.venue}</b><span>↗</span></span><strong>${name}</strong></a>`).join('');
+$('#previews').innerHTML=projects.map(([tag,name,p],i)=>`<a href="#research/${i}" class="story"><span class="postcardImg art${i}"></span><span class="storyLabel"><b>${p.venue}</b><span>↗</span></span><strong>${name}</strong></a>`).join('');
 $('#studies').innerHTML=projects.map(([tag,name,p,summary],i)=>{
  const media=i?window.researchMedia(i,p.links[0][1]):'<video playsinline muted controls loop preload="metadata" src="assets/motion/dance.mp4" poster="assets/motion/dance.webp" aria-label="Three generated dances"></video>';
- return `<article id="project${i}" style="--tone:${tones[i]}"><div class="artwork">${media}</div><div class="studyText"><b class="venue">${p.venue}</b><h3><a target="_blank" rel="noopener" href="${p.links[0][1]}">${name}</a></h3><p>${summary}</p><div class="links">${p.links.map(([l,h])=>ext(l,h)).join('')}</div></div></article>`;
+ return `<article id="project${i}"><div class="artwork">${media}</div><div class="studyText"><b class="venue">${p.venue}</b><h3><a target="_blank" rel="noopener" href="${p.links[0][1]}">${name}</a></h3><p>${summary}</p><div class="links">${p.links.map(([l,h])=>ext(l,h)).join('')}</div></div></article>`;
 }).join('');
 window.enablePreviews();
 window.renderRecords();
@@ -90,18 +93,18 @@ function navigate(){
  document.title='Han Hu · '+title;
  if(old&&!reduced.matches&&old!==id)panel.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'});
  if(old&&old!==id&&!document.activeElement.closest('#dock'))panel.focus({preventScroll:true});
- const focusId=id==='research'&&/^[0-3]$/.test(detail)?'project'+detail:id==='experience'&&['brum','smu','teaching','service'].includes(detail)?detail:null;
+ const focusId=id==='research'&&/^[0-3]$/.test(detail)?'project'+detail:id==='experience'&&['brum','smu','zju','teaching','service'].includes(detail)?detail:null;
  adjustEntries[id]?.(focusId);
  if(focusId){
   const item=document.getElementById(focusId);
   requestAnimationFrame(()=>{
    if(active!==id)return;
    item.scrollIntoView({block:'nearest',behavior:'instant'});
-   if(!reduced.matches)item.animate([{backgroundColor:'#fff3cf'}, {backgroundColor:'transparent'}],{duration:1450});
+   if(!reduced.matches && id==='experience')item.animate([{backgroundColor:'#fff3cf'}, {backgroundColor:'transparent'}],{duration:1450});
   });
  }else if(old===id)panel.scrollTop=0;
 }
-const routes={brum:'experience/brum',smu:'experience/smu',papers:'publications'};
+const routes={brum:'experience/brum',smu:'experience/smu',zju:'experience/zju',papers:'publications'};
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-show]');
  const a=e.target.closest('a[href^="#"]');

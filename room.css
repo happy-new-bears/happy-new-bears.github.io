@@ -29,9 +29,10 @@ main{position:relative;min-width:0;overflow:hidden;border-radius:0 0 16px 16px;b
 .welcome{display:grid;grid-template-columns:55% 40%;gap:5%;align-items:center}
 .nameLine{gap:9px 23px;flex-wrap:wrap}
 .nameLine h1{font-size:clamp(38px,3.55vw,52px)}
-.nameLine span{font-weight:810;font-size:14px;color:#286551}
+.nameLine span{font-size:1em;line-height:1.24;font-weight:810;color:#286551}
 .nameLine span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 10px 1px 3px;background:#429875;box-shadow:0 0 0 4px #dcf3e7}
-.introWords p{font:575 clamp(16px,1.37vw,18px)/1.49 Nunito;color:#394547;margin-top:clamp(10px,1.65dvh,17px);text-wrap:pretty}
+.introWords{font-size:clamp(16px,1.37vw,18px)}
+.introWords p{font:575 1em/1.49 Nunito;color:#394547;margin-top:clamp(10px,1.65dvh,17px);text-wrap:pretty}
 .introWords strong{font-weight:840;color:#223739}
 .links{flex-wrap:wrap;gap:7px 20px;font-size:15px;font-weight:800;color:#176457}
 .links a:hover,.rowHead a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -45,6 +46,7 @@ main{position:relative;min-width:0;overflow:hidden;border-radius:0 0 16px 16px;b
 .rowHead>a{font-weight:810;color:#145d53;font-size:15px}
 .featured h2{font-size:clamp(24px,2vw,30px)}
 #previews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2%}
+.story,#studies article{--tone:#176157}
 .story{min-width:0;display:block}
 .postcardImg{display:block;border-radius:10px;width:100%;height:clamp(99px,16.2dvh,170px);background-image:url('assets/projects.png');background-size:203% auto;background-position:0 8%;transition:transform .23s,box-shadow .23s}
 .art1{background-position:100% 9%}.art2{background-position:0 91%}.art3{background-position:100% 91%}
@@ -59,8 +61,9 @@ main{position:relative;min-width:0;overflow:hidden;border-radius:0 0 16px 16px;b
 #dock a[aria-current]{color:#fff;background:linear-gradient(#306d63,#19514a);border-color:#124139;box-shadow:inset 0 2px 3px #12363599,0 1px 1px #dcf9ee;transform:translateY(1.5px)}
 #dock a:hover,#start:hover{transform:translateY(-2px)}
 #dock a:active,#start:active{transform:translateY(2px)}
-#dock .token,#dock .house{width:29px;flex-shrink:0;filter:drop-shadow(0 1px 1px #57341647)}
-#dock [href="#dance"] .token{background-position:49% 100%}
+#dock .token,#dock .house{width:29px;height:auto;aspect-ratio:1;flex-shrink:0;filter:drop-shadow(0 1px 1px #57341647)}
+.magnet[data-show="dance"] .token,#dock [href="#dance"] .token{background:transparent url(assets/instant.webp) center / contain no-repeat}
+.magnet[data-show="zju"] .token{background:transparent url(assets/hangzhou.webp) center / contain no-repeat}
 #dock .short{display:none}
 #start{border-color:#b1482b;background:linear-gradient(#ed7355,#ce442d);color:white;box-shadow:inset 0 1px 1px #ffddba,0 2px 0 #992f1f,0 3px 4px #72231438;gap:9px;font:555 19px Fredoka;padding:0 13px}
 #start img{width:37px;filter:drop-shadow(0 1px 1px #652e1f33)}
@@ -107,7 +110,7 @@ main{position:relative;min-width:0;overflow:hidden;border-radius:0 0 16px 16px;b
 #dance .dancebox figure{max-width:min(490px,74dvh)}
 #dance .dancebox h2{font-size:clamp(28px,3.3vw,42px)}
 @media(max-height:730px) and (min-width:901px){
- .introWords p{font-size:16px;line-height:1.4;margin-top:9px}.introWords .links{margin-top:10px}
+ .introWords{font-size:16px}.introWords p{line-height:1.4;margin-top:9px}.introWords .links{margin-top:10px}
  .nameLine h1{font-size:39px}.homeLayout{padding:13px 0}
  .featured{margin-top:18px;padding-top:12px}.postcardImg{height:clamp(82px,14.2dvh,115px)}
  .rowHead{margin-bottom:10px}.storyLabel{margin-top:5px}
@@ -119,7 +122,7 @@ main{position:relative;min-width:0;overflow:hidden;border-radius:0 0 16px 16px;b
  .shell{--inner:94%}#dock .short{display:inline}#dock .long{display:none}
  .tools{gap:8px}#dock a{padding:0 11px;font-size:14px}
  .clock{width:94px}
- .nameLine span{font-size:13px}.introWords .links{font-size:14px;gap:6px 14px}
+ .introWords .links{font-size:14px;gap:6px 14px}
  .postcardImg{height:min(15dvh,12.6vw)}
 }
 @media(max-width:1000px){
@@ -139,7 +142,7 @@ main{position:relative;min-width:0;overflow:hidden;border-radius:0 0 16px 16px;b
  #dock .house,#dock .token{width:27px}
  #dance .dancebox{font-size:16px}.profiles{gap:16px}.profiles a{font-size:14px}
  .welcome{gap:3%;grid-template-columns:54% 43%}.nameLine{gap:6px 15px}
- .nameLine h1{font-size:36px}.introWords p{font-size:15px;line-height:1.42;margin-top:10px}
+ .nameLine h1{font-size:36px}.introWords{font-size:15px}.introWords p{line-height:1.42;margin-top:10px}
  .introWords .links{margin-top:11px}.featured{margin-top:25px}
  #previews{grid-template-columns:repeat(2,1fr);gap:15px 20px}.postcardImg{height:auto;aspect-ratio:2}.storyLabel{margin-top:5px}
 }
@@ -148,8 +151,8 @@ main{position:relative;min-width:0;overflow:hidden;border-radius:0 0 16px 16px;b
  .mast{padding:0 4%}.brand{font-size:20px;gap:7px}.brand img{width:35px}.location{margin-left:12px;gap:12px;font-size:14px}
  .welcome{display:flex;flex-direction:column;gap:22px}
  .view-academic .appliance{width:min(100%,390px)}
- .introWords p{font-size:16px;line-height:1.45}.introWords .links{gap:6px 13px;font-size:14px}
- .nameLine{gap:6px 16px}.nameLine h1{font-size:34px}.nameLine span{font-size:12px}
+ .introWords{font-size:16px}.introWords p{line-height:1.45}.introWords .links{gap:6px 13px;font-size:14px}
+ .nameLine{gap:6px 16px}.nameLine h1{font-size:34px}
  .xp,#studies{grid-template-columns:minmax(0,1fr)}.xp{gap:24px}.xp h3{font-size:20px}.xp h4{font-size:18px}
  #studies article:not(:first-child){border-top:1px solid var(--rule)}
  .studyText p{font-size:16px}.artwork{aspect-ratio:1.9}
@@ -174,7 +177,7 @@ main{position:relative;min-width:0;overflow:hidden;border-radius:0 0 16px 16px;b
 @media(max-width:369px){
  #dock a,#start{font-size:9.5px}
  .write svg{display:none}.rowHead h2{font-size:21px}.rowHead>a{font-size:12px}
- .nameLine span{font-size:11.5px}
+
  .location{font-size:13px;margin-left:8px;gap:8px}.brand{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -184,7 +187,7 @@ main{position:relative;min-width:0;overflow:hidden;border-radius:0 0 16px 16px;b
 @media(max-width:700px){
 
  .nameLine{gap:6px 12px}
- .nameLine span{font-size:11.5px}
+
  .nameLine h1{font-size:32px}
  .introWords .links{justify-content:flex-start}
 }

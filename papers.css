@@ -156,7 +156,8 @@
   color: var(--rec-muted);
 }
 #records .rec-review strong { min-width: var(--venue-width); font-weight: 820 }
-@container library (min-width: 880px) {
+@container library (min-width: 45em) {
+  #records .rec-library { --rec-columns: 3 }
   #records #pubs2 { position: relative }
   #records #pubs2 h3 { padding-right: 292px }
   #records .rec-review {
@@ -170,21 +171,39 @@
   }
   #records .rec-review strong { min-width: 0 }
   #records .rec-review strong::after { content: " ·" }
-  #records .rec-compact { --rec-pad: 1.25px; gap: 5px }
-  #records .rec-compact .rec-group h3 { font-size: 16px; padding-bottom: 3px }
-  #records .rec-compact .rec-group + .rec-group { margin-top: 5px }
-  #records .rec-compact .rec-title { font-size: 14.5px; line-height: 1.16 }
-  #records .rec-compact .rec-authors { font-size: 13px; line-height: 1.19 }
-  #records .rec-compact .rec-links { column-gap: 11px }
-  #records .rec-compact .rec-links a::after { display: none }
+  /* The full index shares one continuously fitted type and spacing scale.
+     Single-topic results retain their ordinary reading size. */
+  #records .rec-fitted {
+    --step: var(--rec-scale, 0);
+    --rec-pad: calc(.85px + 8.85px * var(--step) + var(--rec-extra, 0px));
+    gap: calc(5px + 11px * var(--step));
+  }
+  #records .rec-fitted .rec-group h3 {
+    font-size: calc(16px + 4.5px * var(--step));
+    padding-bottom: calc(3px + 4px * var(--step));
+  }
+  #records .rec-fitted .rec-group + .rec-group { margin-top: calc(5px + 13px * var(--step)) }
+  #records .rec-fitted .rec-title {
+    font-size: calc(14px + 4.5px * var(--step));
+    line-height: calc(1.15 + .08 * var(--step));
+  }
+  #records .rec-fitted .rec-authors {
+    font-size: calc(13px + 3px * var(--step));
+    margin-top: calc(1px + 2px * var(--step));
+    line-height: calc(1.19 + .09 * var(--step));
+  }
+  #records .rec-fitted .rec-venue { font-size: calc(12.5px + 2.5px * var(--step)) }
+  #records .rec-fitted .rec-links { column-gap: calc(11px + 5px * var(--step)) }
+  #records .rec-fitted .rec-links a { font-size: calc(13px + 2px * var(--step)) }
+  #records .rec-fitted .rec-review { font-size: calc(13px + 1.5px * var(--step)) }
 }
-@container library (min-width: 880px) and (max-width: 1079px) {
+@container library (min-width: 45em) and (max-width: 1079px) {
   #records .rec-library { --venue-width: 133px; --rec-gap: 11px }
   #records .rec-links { column-gap: 11px }
   #records .rec-links a { font-size: 13px }
   #records .rec-links a::after { display: none }
 }
-@container library (max-width: 879px) {
+@container library (width < 45em) {
   #records .rec-paper {
     grid-template-columns: var(--venue-width) minmax(0,1fr);
     padding-block: 7px 4px;
