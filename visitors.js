@@ -46,6 +46,10 @@
   el('map-in').onclick = () => fit(zoom + .5);
   el('map-out').onclick = () => fit(zoom - .5);
   el('map-reset').onclick = () => fit(1);
+  // Keep the embedded SVG from zooming independently of the map underneath.
+  for (const type of ['wheel', 'mousewheel', 'touchstart', 'touchmove']) {
+    view.addEventListener(type, e => e.stopPropagation(), {capture:true, passive:true});
+  }
   view.addEventListener('keydown', e => {
     if (e.key === 'Escape' || e.key === 'Home') {
       e.preventDefault();

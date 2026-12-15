@@ -267,7 +267,8 @@ body:has(dialog[open]){overflow:hidden}
 #map-viewport.zoomed{cursor:grab}
 #map-viewport.zoomed:active{cursor:grabbing}
 #visitor-widget #mapmyvisitors-widget{min-height:0}
-#visitor-widget .mapmyvisitors-visitors{font-family:var(--font);font-weight:800}
+#visitor-widget .mapmyvisitors-visitors{font-family:var(--font);font-weight:800;padding-top:10px}
+#visitor-widget :is(.jvectormap-zoomin,.jvectormap-zoomout){display:none}
 @media(max-width:900px){#visitors{gap:4%}}
 @media(max-width:740px){
  #visitors{grid-template-columns:1fr;gap:20px;margin-bottom:38px}
