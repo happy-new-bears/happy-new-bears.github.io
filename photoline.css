@@ -47,21 +47,10 @@
 .lineView .story .postcardImg.art3{background-position:100% 100%}
 .lineView .story .postcardImg.bearPrint{background:none}
 .bearPrint img{display:block;width:100%;height:auto;object-fit:contain}
-.printHeading{display:flex;align-items:center;gap:9px}
-.printMotion{color:#2e7065;display:grid;place-items:center;width:27px;height:27px;
-  flex:none;border-radius:50%;background:#e6f4ee}
-.printMotion::after{content:'';width:5px;height:11px;border-inline:3px solid currentColor}
-.printMotion.paused::after{border:0;width:10px;margin-left:2px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-.printMotion:hover{background:#cceadd}
-@media(max-width:430px),(max-height:500px){
- .printHeading{gap:5px}
- .printMotion{width:22px;height:22px}
- .printMotion::after{height:9px;width:4px;border-width:2px}
-}
 @media(max-width:379px){
- #home .shortLine .printHeading h2{font-size:clamp(13px,4.25vw,16px);white-space:nowrap}
- #home .shortLine .rowHead:has(.printHeading)>a{font-size:10px;white-space:nowrap}
- #home .shortLine .printHeading+.turnPrints{min-width:32px;font-size:10.5px}
+ #home .shortLine .featured h2{font-size:clamp(13px,4.25vw,16px);white-space:nowrap}
+ #home .shortLine .featured .rowHead>a{font-size:10px;white-space:nowrap}
+ #home .shortLine .featured .turnPrints{min-width:32px;font-size:10.5px}
 }
 .lineView .postcardImg:after{content:'';position:absolute;inset:0;box-shadow:inset 0 .6px 3px #452e183b;pointer-events:none}
 .lineView .story strong{display:block;margin:3.2cqw 0 1.25cqw;text-align:center;white-space:nowrap;
@@ -192,7 +181,6 @@
  .shell:has(.lineView:not([hidden])) .tools :is(.token,.house,img){width:21px}
  .shell:has(.lineView:not([hidden])) .tools #dock{gap:5px;grid-template-columns:.87fr 1fr .9fr 1.1fr 1.22fr}
  .lineView .homeLayout{padding:5px 0 10px;--sag:12px;--peg-size:23px;--rope-y:4px}
- .lineView .printMotion{height:18px}
  .lineView .welcome{display:grid;grid-template-columns:68% 30%;gap:2%}
  .lineView .introWords{font-size:clamp(12px,1.57vw,14px)}
  .lineView .introWords p{line-height:1.22;margin-top:4px}

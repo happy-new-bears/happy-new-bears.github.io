@@ -74,29 +74,14 @@
     card.style.setProperty('--pin-angle', pegs[i]+'deg');
     card.style.setProperty('--swing', (i%2 ? -.95 : .95)+'deg');
   }
-  function enablePrintMotion() {
-    const heading = home.querySelector('.featured h2');
-    const group = inline('div','printHeading');
-    const control = inline('button','printMotion');
-    control.type = 'button';
-    control.setAttribute('aria-controls',gallery.id);
-    heading.before(group);
-    group.append(heading,control);
-    let paused = still.matches;
-    function refreshPrints() {
-      const action = paused ? 'Play project illustrations' : 'Pause project illustrations';
-      control.setAttribute('aria-label',action);
-      control.title = action;
-      control.classList.toggle('paused',paused);
-      printImages.forEach((img,i)=>{
-        img.src='assets/research/loops/'+bearPrints[i]+(paused?'.webp':'.gif')+'?v=scarf';
-      });
-    }
-    control.onclick = () => {paused=!paused;refreshPrints()};
-    still.addEventListener('change',()=>{paused=still.matches;refreshPrints()});
-    refreshPrints();
+  function refreshPrints() {
+    const ext = still.matches ? '.webp' : '.gif';
+    printImages.forEach((img,i)=>{
+      img.src='assets/research/loops/'+bearPrints[i]+ext+'?v=scarf';
+    });
   }
-  enablePrintMotion();
+  still.addEventListener('change',refreshPrints);
+  refreshPrints();
   let layoutMode = '', update = 0;
   function fit(){
     if (home.hidden || !home.clientHeight) return;
