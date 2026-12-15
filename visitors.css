@@ -1,0 +1,90 @@
+/* Give the tracker a measurable host when visitors enter on a different screen. */
+#dance[hidden]:has(#visitors.visitor-live) {
+ display:flex!important; position:absolute; inset:0; visibility:hidden; pointer-events:none; z-index:-1;
+}
+#visitors {display:flex;flex-direction:column}
+#visitors.visitor-live[hidden] {
+  display:flex!important;
+  position:absolute;
+  inset:0;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+#visitors .visitor-layout {
+  width:var(--inner,92%);
+  max-width:1100px;
+  display:grid;
+  grid-template-columns:minmax(0, .88fr) minmax(0, 1.52fr);
+  gap:6%;
+  align-items:center;
+  margin:auto;
+  padding:clamp(18px,4dvh,43px) 0;
+}
+#visitors.unavailable .visitor-layout {display:block;text-align:center}
+#visitor-status {
+  color:var(--soft,#506466);
+  line-height:1.55;
+  font-size:clamp(16px,1.4vw,18px);
+  margin:15px 0 10px;
+  text-wrap:pretty;
+}
+#visitor-report {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:#176457;
+  font-weight:820;
+}
+#visitor-report:hover {text-decoration:underline;text-underline-offset:4px}
+#map-tools {display:flex;align-items:center;gap:9px;margin-top:23px}
+#map-tools button {
+  display:grid;
+  place-items:center;
+  background:#f2faf7;
+  color:#175d52;
+  width:41px;height:41px;
+  border:1px solid var(--edge,#c8ded7);
+  border-radius:50%;
+  font:740 22px/1 Nunito,sans-serif;
+  cursor:pointer;
+}
+#map-tools button:disabled {color:#778b89;background:white;cursor:default}
+#map-tools button:enabled:hover {color:white;background:#176457}
+#map-scale {min-width:54px;text-align:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+#map-viewport {
+  min-width:0;width:100%;
+  aspect-ratio:2.04;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#427b9f;
+  border-radius:18px;
+  scrollbar-width:none;
+}
+#map-viewport.zoomed {overflow:auto;overscroll-behavior:contain;cursor:grab}
+#map-viewport.zoomed:active {cursor:grabbing}
+#map-viewport.zoomed #visitor-widget {pointer-events:none}
+#map-viewport::-webkit-scrollbar {display:none}
+#map-surface {position:relative;overflow:hidden}
+#visitor-widget {transform-origin:top left;position:absolute;left:0;top:0}
+#visitor-widget img {display:block;width:100%;height:auto;max-width:none}
+#visitor-widget #mapmyvisitors-widget {min-height:0}
+#visitor-widget .mapmyvisitors-visitors {font:800 14px Nunito,sans-serif;padding-top:10px}
+#visitor-widget :is(.jvectormap-zoomin,.jvectormap-zoomout) {display:none}
+/* The original 390 × 870 capture contains a 358 × 187 map starting at (16,485). */
+#visitor-widget.map-snapshot {height:187px;overflow:hidden;border-radius:15px}
+#visitor-widget.map-snapshot img {width:390px;position:absolute;left:-16px;top:-485px}
+#visitor-widget.map-snapshot::after {
+  content:"";
+  position:absolute;
+  left:2px;bottom:3px;
+  width:22px;height:42px;
+  background:#427b9f;
+}
+@media (max-width:760px) {
+  #visitors .visitor-layout {max-width:535px;grid-template-columns:minmax(0,1fr);gap:21px}
+  #visitor-status {margin:10px 0 7px}
+  #map-tools {margin-top:15px}
+  #map-viewport {border-radius:14px}
+}

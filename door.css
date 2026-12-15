@@ -1,0 +1,62 @@
+/* Keep a constant hinge as the shelves replace the door in the layout. */
+.appliance {
+  --hinge-height:var(--door-h,max(57cqw,min(89svh,64cqw)));
+  perspective-origin:34% var(--hinge-height);
+}
+.appliance .door {
+  bottom:auto;
+  height:var(--hinge-height);
+  transform:rotateY(0deg) scaleX(1);
+  transition:transform .64s cubic-bezier(.23,.74,.27,1),visibility 0s;
+}
+body.open .appliance .door {
+  transform:rotateY(-106deg) scaleX(1);
+  transition:transform .84s cubic-bezier(.53,.09,.17,.94),visibility 0s .85s;
+}
+/* A narrow glint along the revealed gasket, with no glow outside the cabinet. */
+.view-academic .appliance::before {
+  content:"";
+  position:absolute;
+  inset:1% 0 1% auto;
+  height:auto;
+  width:3.5%;
+  border-radius:0 3cqw 1.8cqw 0;
+  background:linear-gradient(90deg,#6fafa0 10%,#b5dbca 67%,#f8f2ce 79%,#b9d6c5);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s ease;
+}
+body:not(.open) .appliance.door-peek::before {opacity:.8}
+body.open .appliance::before {transition-duration:0s}
+.door .handle {overflow:visible}
+.door .handleMetal i,
+.door .handle:hover .handleMetal i {transform:none}
+.door .handleMetal {pointer-events:none}
+.door .handle:focus-visible {outline-offset:.55cqw;border-radius:55% / 12%}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.open) .appliance.door-peek .door {
+    transform:rotateY(-1.25deg) scaleX(.996);
+    transition-duration:.48s,0s;
+  }
+  body:not(.open) .door-peek .handleMetal i {transform:translateX(-.32cqw)}
+}
+/* One hit target for the chrome handle, the bear and its hand-lettered sign. */
+body.view-academic .door .handle{top:7.6cqw;height:30.1cqw}
+body.view-academic .appliance .handle:before{inset:0 -5.9cqw -24cqw -6.4cqw}
+.openYier{
+ display:block;position:absolute;top:100%;right:-5.5cqw;
+ width:20.7cqw;height:20.7cqw;transform:rotate(-4deg);
+ transform-origin:50% 90%;transition:transform .24s cubic-bezier(.2,.84,.34,1.2);
+ filter:drop-shadow(.2cqw .55cqw .33cqw #35595140)
+}
+.openYier img,.openYier canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.openYier span{
+ display:grid;place-items:center;position:absolute;inset:61% 3% 7% 10%;
+ color:#8f3426;font:600 4.8cqw/1 var(--pen);letter-spacing:-.05em;white-space:nowrap
+}
+.handle:focus-visible .openYier{outline:2px solid #1c635b;outline-offset:.2cqw;border-radius:3.4cqw}
+@media(prefers-reduced-motion:no-preference){
+ .door-peek .openYier{transform:translate(-.16cqw,-.65cqw) rotate(3deg) scale(1.04)}
+ .handle:active .openYier{transform:translateY(-1.1cqw) rotate(2deg) scale(.97)}
+ body.open .openYier{transform:translateY(-1cqw) rotate(-7deg)}
+}

@@ -1,0 +1,91 @@
+.dancebox {
+  container: dancebox / inline-size;
+  color: #22454a;
+  font: 600 16px/1.48 Nunito, sans-serif;
+  text-align: left;
+}
+.dancebox *, .dancebox *::before, .dancebox *::after { box-sizing: border-box }
+.dancebox .dancebox-layout { display: grid; gap: 14px; align-items: center; grid-template-columns: minmax(0, 1fr) }
+.dancebox h2, .dancebox p, .dancebox figure { margin: 0 }
+.dancebox h2 {
+  color: #124048;
+  font: 600 clamp(24px, 6.5cqi, 32px)/1.15 Fredoka, sans-serif;
+  letter-spacing: -.02em;
+}
+.dancebox p { font: inherit }
+.dancebox .dancebox-note { font-size: .94em; color: #426164; line-height: 1.42 }
+.dancebox a {
+  justify-self: start;
+  font-weight: 900;
+  text-decoration: none;
+  color: #175b73;
+  background: linear-gradient(transparent 72%, #ffe28d 72%, #ffe28d 94%, transparent 94%);
+}
+.dancebox a:hover { color: #123f52; background-color: #fff0b5 }
+.dancebox button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  font: 800 14px/1.2 Nunito, sans-serif;
+}
+.dancebox :focus-visible { outline: 3px solid #e99334; outline-offset: 2px }
+.dancebox .dancebox-styles { display: flex; gap: 7px }
+.dancebox .dancebox-styles button {
+  padding: 8px clamp(10px, 2.8cqi, 15px);
+  border-radius: 100px;
+  background: #ecf5f1;
+  min-height: 38px;
+  white-space: nowrap;
+}
+.dancebox .dancebox-styles button:hover { background: #daeee5 }
+.dancebox .dancebox-styles button[aria-pressed="true"] { background: #195b5c; color: #fff }
+.dancebox figure {
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #122e35;
+  color: #f6fcfa;
+}
+.dancebox .dancebox-views, .dancebox figcaption { display: grid; grid-template-columns: 50% 50% }
+.dancebox video, .dancebox canvas { width: 100%; height: auto; display: block; aspect-ratio: 2/3 }
+.dancebox video { object-fit: contain; background: #000 }
+.dancebox canvas { touch-action: pan-y; cursor: grab; outline-offset: -4px }
+.dancebox canvas:active { cursor: grabbing }
+.dancebox figcaption {
+  padding: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #d9eee9;
+  border-top: 1px solid #ffffff1f;
+}
+.dancebox .dancebox-playback { display: flex; align-items: center; gap: 12px; padding: 6px 14px 12px }
+.dancebox .dancebox-play { flex: none; display: grid; place-items: center; width: 36px; height: 36px; background: #fff6e3; border-radius: 50% }
+.dancebox .dancebox-play:hover { background: #ffdf87 }
+.dancebox .dancebox-play svg { width: 19px; height: 19px; fill: #14363a }
+.dancebox .dancebox-play[aria-label="Play"] path:last-child,
+.dancebox .dancebox-play[aria-label="Pause"] path:first-child { display: none }
+.dancebox input[type="range"] { flex: 1; width: 0; min-width: 0; accent-color: #ffbc5e; height: 36px; cursor: pointer; margin: 0 }
+.dancebox .dancebox-reset { min-height: 36px; font-size: 13px }
+.dancebox .dancebox-reset:hover { text-decoration: underline }
+@container dancebox (max-width: 355px) {
+  .dancebox .dancebox-layout { gap: 11px; font-size: 15px }
+  .dancebox .dancebox-playback { gap: 8px; padding-inline: 10px }
+}
+@container dancebox (min-width: 640px) {
+  .dancebox .dancebox-layout {
+    grid-template-columns: minmax(260px, 40fr) minmax(0, 60fr);
+    column-gap: 4cqi;
+    row-gap: 16px;
+    grid-template-rows: 1fr auto auto auto 1fr;
+  }
+  .dancebox h2 { align-self: end; font-size: 4.1cqi }
+  .dancebox figure { grid-area: 1 / 2 / 6 / 3 }
+  .dancebox .dancebox-note { min-height: 4.26em; align-self: start }
+  .dancebox a { align-self: start }
+}

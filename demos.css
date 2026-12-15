@@ -1,0 +1,39 @@
+#studies .artwork:has(.demoPanel){background:#f7faf9;min-width:0;border-color:#d5e2df;min-height:0;height:auto;aspect-ratio:auto;align-self:center;display:block;width:100%}
+#studies .demoPanel{position:relative;overflow:hidden;width:100%;background:#f4f8f7;container-type:inline-size}
+#studies .demoPanel a{display:block;width:100%;height:auto}
+#studies .demoPanel video,#studies .demoPanel img{height:auto;display:block;width:100%;object-fit:contain}
+.demoControl{position:absolute;display:grid;place-items:center;top:6px;right:6px;width:29px;height:29px;border-radius:50%;background:#122d33bc;color:white;z-index:2;box-shadow:0 1px 2px #151d2221}
+.demoControl:hover{background:#174840}
+.demoControl span{display:block;width:9px;height:11px;border-inline:3px solid currentColor}
+.demoControl.stopped span{width:10px;border:none;background:currentColor;clip-path:polygon(4% 0,100% 50%,4% 100%)}
+.demoPanel :focus-visible{outline-offset:-3px}
+.demoPanel figcaption,.scoreLine{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;gap:4px;color:#244a48;background:#eff6f3;font:810 clamp(11px,5.45cqw,14px)/1.2 Nunito}
+.demoPanel figcaption span{font-size:.88em;white-space:nowrap;color:#4c6667}
+.scoreLine{background:#193958;color:#fff}
+.scoreLine b{font-weight:800}
+.scoreLine span{color:#fbe3a9;font-size:.96em}
+.runTrack{display:block;width:100%;height:3px;background:#d7e8ef}
+.runTrack:after{content:'';display:block;height:100%;background:#3996c3;transform-origin:left;transform:scaleX(var(--progress,0));transition:transform .22s linear}
+.reel{display:flex;width:100%;transition:transform .52s cubic-bezier(.2,.65,.26,1)}
+.example{flex:0 0 100%;min-width:0}
+.example>div{display:grid;gap:2px;background:white;align-items:center}
+.hfra .example>div{grid-template-columns:1fr 1fr}
+.hfra .example img{min-width:0}
+.scav .example>div{grid-template-columns:1fr}
+#studies .scav .example img{height:37cqw;object-fit:cover}
+@container (max-width:190px){
+ .demoPanel figcaption,.scoreLine{font-size:10px;padding:6px}
+ .demoControl{top:3px;right:3px;width:24px;height:24px}
+}
+@media(max-width:700px){
+ #studies .artwork:has(.demoPanel){max-width:min(100%,44dvh)}
+ #studies .artwork:has(.scav){max-width:min(100%,36dvh)}
+}
+@media(max-height:675px){
+ #studies .artwork:has(.demoPanel){max-width:min(100%,37dvh)}
+ #studies .artwork:has(.scav){max-width:min(100%,29dvh)}
+}
+@media(max-height:475px){
+ #studies .artwork:has(.demoPanel){max-width:min(100%,53dvh)}
+ #studies .artwork:has(.scav){max-width:min(100%,40dvh)}
+}

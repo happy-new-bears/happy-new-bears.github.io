@@ -1,0 +1,22 @@
+/* Keep stacked magnets below the working door handle and its bear. */
+#front .magnetField { isolation: isolate }
+#front .magnetField .magnet {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  translate: var(--magnet-shift, none);
+  transform: rotate(var(--a));
+  transition: none;
+  z-index: var(--magnet-layer, 2);
+}
+#front .magnetField .magnet:focus-visible { z-index: 9999 }
+#front .magnetField .magnet.is-grabbed {
+  cursor: grabbing;
+  z-index: 10000;
+}
+#front .magnetField .magnet.is-grabbed .token {
+  filter: drop-shadow(.35cqw .94cqw .53cqw #26474576);
+}
+body.open #front .magnetField .magnet { translate: none }
