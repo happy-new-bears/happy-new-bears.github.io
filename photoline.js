@@ -77,7 +77,7 @@
   function refreshPrints() {
     const ext = still.matches ? '.webp' : '.gif';
     printImages.forEach((img,i)=>{
-      img.src='assets/research/loops/'+bearPrints[i]+ext+'?v=scarf';
+      img.src='assets/research/loops/'+bearPrints[i]+ext+'?v=aaac-floor';
     });
   }
   still.addEventListener('change',refreshPrints);
