@@ -14,7 +14,7 @@ const galleryAlbums = [
     [905,'Watermelon','I saved you the sweetest slice.'],
     [628,'Dance break','Five, six, seven, eight! Your turn.'],
     [724,'Movie time','I’ve got the screen. You bring the popcorn.'],
-    [940,'Bedtime reading','One more page. Then I’ll turn out the light.']
+    [537,'Late-night study','One more paper before bed. Are you still up?']
    ]
   },
   nono:{
@@ -28,7 +28,7 @@ const galleryAlbums = [
     [349,'Little chef','I’m the chef. I have to taste every bite.'],
     [844,'Guitar practice','You dance. I’ll try to keep up.'],
     [837,'Beanbag nap','Wake me up for the good bit. Or the popcorn.'],
-    [712,'Bedtime story','I’ve read this page three times. What happens next?']
+    [884,'Reading together','Barely. Can we save the appendix for tomorrow?']
    ]
   }
  },

@@ -110,7 +110,7 @@ window.makePastimes = function(root) {
      const img=image(id);
      img.onload=()=>paint(i,img,0,0,img.naturalWidth,img.naturalHeight);
    });
-   sheetImage.src='assets/gallery/'+bear+'-'+(sheet+1)+'.webp';
+   sheetImage.src='assets/gallery/'+bear+'-'+(sheet+1)+'.webp?v=study1';
    galleryLine(selected,animate);
  }
  function saveGallery(){
