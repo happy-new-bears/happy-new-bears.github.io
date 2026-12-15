@@ -1,0 +1,116 @@
+.dance-page {
+  width: min(100% - 68px, 980px);
+  margin: 0 auto;
+  padding: 38px 0 74px;
+  font: 500 17px/1.65 var(--font);
+}
+.dance-page [hidden] { display: none !important }
+.dance-page .dance-top,
+.dance-page .dance-top a { display: flex; align-items: center; gap: 8px }
+.dance-page .dance-top {
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--strong);
+}
+.dance-page .dance-top a { color: var(--muted); min-height: 44px }
+.dance-page .dance-top a:hover { color: var(--strong) }
+.dance-page .dance-top span { background: var(--tint); padding: 4px 14px; border-radius: 2em }
+.dance-page h1 {
+  font-size: clamp(31px, 4.45vw, 51px);
+  font-weight: 550;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  margin: 22px 0 13px;
+}
+.dance-page .dance-authors { font-size: 1.1em }
+.dance-page .dance-authors strong { color: var(--strong); font-weight: 850 }
+.dance-page .dance-intro { max-width: 78ch; margin: 18px 0 28px; color: var(--muted); text-wrap: pretty }
+.dance-page .dance-player {
+  background: #020305;
+  color: #fff;
+  border-radius: 23px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.dance-page .dance-modes,
+.dance-page .dance-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: #16151c;
+}
+.dance-page .dance-modes { justify-content: center; gap: 6px }
+.dance-page .dance-modes button {
+  border-radius: 30px;
+  padding: 7px 17px;
+  min-height: 40px;
+  font-size: 15px;
+  font-weight: 750;
+  color: #e4e0ea;
+  white-space: nowrap;
+}
+.dance-page .dance-modes button[data-mode="jazz"] { --spot: #b8b1ff }
+.dance-page .dance-modes button[data-mode="locking"] { --spot: #f9a8d8 }
+.dance-page .dance-modes button[data-mode="miao"] { --spot: #f7bd87 }
+.dance-page .dance-modes button:not([data-mode="all"])::before {
+  content: "";
+  display: inline-block;
+  width: .58em;
+  height: .58em;
+  margin-right: .5em;
+  border-radius: 50%;
+  background: var(--spot);
+  vertical-align: .06em;
+}
+.dance-page .dance-modes button:hover { background: #33303e }
+.dance-page .dance-modes button[aria-pressed="true"] { color: #17161c; background: var(--spot,#fff) }
+.dance-page .dance-modes button[aria-pressed="true"]::before { background: currentColor }
+.dance-page .dance-stage { display: flex; justify-content: center; width: 100%; overflow: hidden }
+.dance-page .dance-crop { width: 100%; overflow: hidden; min-width: 0 }
+.dance-page .dance-stage video { width: 100%; max-width: none; height: auto; aspect-ratio: 16/9 }
+.dance-page .dance-player:not([data-view="all"]) .dance-crop { width: 33.333333% }
+.dance-page .dance-player:not([data-view="all"]) video { width: 300% }
+.dance-page .dance-player[data-view="locking"] video { transform: translateX(-33.333333%) }
+.dance-page .dance-player[data-view="miao"] video { transform: translateX(-66.666667%) }
+.dance-page .dance-toggle { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50% }
+.dance-page .dance-toggle:hover { background: #33303e }
+.dance-page .dance-controls input { flex: 1; min-width: 0; height: 36px; cursor: pointer; accent-color: #ffb685 }
+.dance-page .dance-time { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap }
+.dance-page .dance-player :focus-visible { outline: 2px solid #ffb685; outline-offset: 3px }
+.dance-page .dance-error { padding: 16px; text-align: center }
+.dance-page .dance-error a { text-decoration: underline; color: white }
+.dance-page figcaption { margin-top: 13px; color: var(--muted); font-size: 15px; line-height: 1.55 }
+.dance-page .dance-story {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 6%;
+  border-top: 1px solid var(--line);
+  margin-top: 44px;
+  padding-top: 36px;
+}
+.dance-page h2 { font-size: clamp(25px, 3vw, 31px); font-weight: 550; line-height: 1.2; text-wrap: balance }
+.dance-page .dance-story p + p { margin-top: 1em }
+.dance-page table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: .93em; font-variant-numeric: tabular-nums }
+.dance-page :is(th, td) { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line) }
+.dance-page th:first-child { text-align: left }
+.dance-page thead { color: var(--muted) }
+.dance-page tbody tr:last-child { background: var(--tint) }
+.dance-page tbody tr:last-child > * { font-weight: 850; border-bottom: none }
+@media (max-width: 720px) {
+  .dance-page { width: calc(100% - 40px); padding: 20px 0 50px; font-size: 16px }
+  .dance-page .dance-story { grid-template-columns: 1fr; gap: 16px; margin-top: 30px; padding-top: 25px }
+  .dance-page .dance-player { border-radius: 16px }
+  .dance-page .dance-modes { padding: 7px 3px; gap: 0 }
+  .dance-page .dance-modes button { font-size: 13px; padding: 7px clamp(6px, 2vw, 14px) }
+  .dance-page .dance-controls { padding: 3px 13px 3px 4px; gap: 6px }
+  .dance-page .dance-time { font-size: 12px }
+  .dance-page .dance-player:not([data-view="all"]) .dance-crop { width: min(67%, 250px) }
+  .dance-page :is(th,td) { padding: 8px 4px; font-size: 14px }
+  .dance-page figcaption { font-size: 14px }
+}
+@media (max-width: 380px) {
+  .dance-page .dance-modes button:not([data-mode="all"])::before { display: none }
+}

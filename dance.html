@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music-Driven 3D Dance Generation · Han Hu</title>
+<meta name="description" content="Genre-structured routing for music-driven 3D dance generation. Han Hu, Dongheng Lin and Jianbo Jiao, 3DV 2027.">
+<link rel="icon" href="assets/art/sun.svg" type="image/svg+xml">
+<script>try { if (localStorage.getItem('han-theme')==='dark') document.documentElement.dataset.theme='dark' } catch(e) {}</script>
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="dance.css">
+<script defer src="dance.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head">
+ <div class="wrap bar">
+  <a class="brand" href="index.html#about"><img src="assets/art/sun.svg" alt="" width="40" height="40">Han Hu</a>
+  <nav id="nav" aria-label="Main"><a href="index.html#about">About</a><a href="index.html#research" aria-current="location">Research</a><a href="index.html#publications">Publications</a><a href="index.html#experience">Experience</a><a href="index.html#beyond">Beyond Research</a></nav>
+  <div class="head-buttons">
+   <button type="button" id="theme" class="circle" aria-label="Switch to dark theme"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+   <button type="button" id="menu" class="circle" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+ </div>
+</header>
+<main class="dance-page" id="content">
+  <div class="dance-top">
+    <a href="index.html#research"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to research</a>
+    <span>3DV 2027</span>
+  </div>
+
+  <h1>From Genre Conditioning to Genre-Structured Routing for Music-Driven 3D Dance Generation</h1>
+  <p class="dance-authors"><strong>Han Hu</strong>, Dongheng Lin, Jianbo Jiao</p>
+  <p class="dance-intro">How can a dancer stay true to a genre as the music changes? Our model learns which motion experts to use at each step, while keeping the dance’s style consistent across the sequence.</p>
+
+  <figure class="dance-demo">
+    <div class="dance-player" data-view="all">
+      <div class="dance-modes" role="group" aria-label="Choose a dance view" hidden>
+        <button type="button" data-mode="all" aria-pressed="true">Show all</button>
+        <button type="button" data-mode="jazz" aria-pressed="false">Jazz</button>
+        <button type="button" data-mode="locking" aria-pressed="false">Locking</button>
+        <button type="button" data-mode="miao" aria-pressed="false">Miao</button>
+      </div>
+      <div class="dance-stage">
+        <div class="dance-crop">
+          <video width="1024" height="576" muted loop playsinline controls preload="metadata" poster="assets/motion/dance.webp" src="assets/motion/dance.mp4" aria-label="Generated 3D dances, from left to right Jazz, Locking and Miao">Your browser cannot display this video. <a href="assets/motion/dance.mp4">Open the silent demo</a>.</video>
+        </div>
+      </div>
+      <div class="dance-controls" hidden>
+        <button type="button" class="dance-toggle" aria-label="Play dance demo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17L21 12z"/></svg>
+        </button>
+        <input type="range" min="0" max="10" value="0" step="0.01" aria-label="Seek through dance demo">
+        <span class="dance-time" aria-hidden="true">0:00 / 0:10</span>
+      </div>
+      <p class="dance-error" role="status" hidden>Playback is unavailable. <a href="assets/motion/dance.mp4">Open the video directly</a>.</p>
+    </div>
+    <figcaption>Jazz, Locking and Miao, from left to right. Each dance was generated from a different FineDance music clip. The preview is silent.</figcaption>
+  </figure>
+
+  <section class="dance-story" aria-labelledby="dance-method">
+    <h2 id="dance-method">How genre guides motion</h2>
+    <div>
+      <p>We use pretrained VQ-VAEs to represent upper- and lower-body movements as discrete tokens. An autoregressive model combines those tokens with the target genre and the music to predict what comes next.</p>
+      <p>Each body stream has its own mixture of experts. A router chooses experts as the music and motion evolve. During training, a contrastive loss brings the routing patterns of dances in the same genre closer together. Experts can still contribute to several styles.</p>
+    </div>
+  </section>
+  <section class="dance-story" aria-labelledby="dance-results">
+    <h2 id="dance-results">Can a classifier recognise the style?</h2>
+    <div>
+      <p>On FineDance, a classifier chose the intended genre from five options in <strong>77.25%</strong> of our generated dances. It scored 78.31% on real motion under the same protocol.</p>
+      <table aria-label="FineDance genre classification results">
+        <thead><tr><th scope="col">Motion source</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Real motion</th><td>78.31%</td><td>76.35%</td></tr>
+          <tr><th scope="row">MEGADance</th><td>75.64%</td><td>70.81%</td></tr>
+          <tr><th scope="row">Our model</th><td>77.25%</td><td>72.41%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap end">
+ <div class="reach"><a class="mini" href="mailto:huhan.opt@gmail.com" aria-label="Email Han"><img src="assets/art/rabbit.jpg" loading="lazy" alt=""></a>
+ <div><h2>Get in touch</h2><a href="mailto:huhan.opt@gmail.com">huhan.opt@gmail.com</a><button id="copy" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" id="copy-result" role="status"></span></div></div>
+ <div class="footer-links"><a class="profile" href="https://scholar.google.com/citations?user=UJRtTJ0AAAAJ" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="m12 .4 12 10-4.8 4.1a7.65 7.65 0 0 0-14.4 0L0 10.4Z"/><circle cx="12" cy="16.75" r="6.5" fill="currentColor"/></svg><span>Scholar</span></a><a class="profile" href="https://github.com/happy-new-bears" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M12 .85A11.37 11.37 0 0 0 8.4 23c.57.1.78-.25.78-.55l-.02-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.33-1.27-1.68-1.27-1.68-1.03-.7.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.67 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.54-.29-5.2-1.26-5.2-5.62 0-1.24.44-2.26 1.18-3.06-.12-.28-.51-1.44.11-3.01 0 0 .97-.3 3.14 1.17a11 11 0 0 1 5.7 0c2.17-1.47 3.12-1.17 3.12-1.17.63 1.57.24 2.73.12 3.01.75.8 1.18 1.82 1.18 3.06 0 4.37-2.67 5.33-5.21 5.62.41.35.77 1.04.77 2.1l-.02 3.14c0 .3.21.66.8.55A11.37 11.37 0 0 0 12 .85Z"/></svg><span>GitHub</span></a><a class="profile" href="https://huggingface.co/happy-new-bears" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><circle cx="12" cy="11.6" r="9.6" fill="#ffd54f" stroke="#efb03e"/><path d="M7.5 9.6q.9-2.7 2-.4m5.1 0q1.1-2.4 2 .4M8.5 12c1.8 1.35 5.15 1.32 7 0q-3.4 6-7 0" stroke="#48372e" fill="#48372e" stroke-width="1.3" stroke-linecap="round"/><path fill="#ffcf4c" stroke="#c88b24" stroke-width=".8" d="M8.6 22.1c-4.3-.9-6.2-3-8-6.1-.7-1.05.2-1.7 1.2-1l1.7 1.1-1.2-2.6c-.5-1.25.6-1.8 1.4-.8l2.2 3.05-.2-1.81c-.1-1.04 1.2-1.32 1.59-.33l1 2.7 1.1 1.1c2.66 2 .98 4.89-.79 4.69ZM15.4 22.1c4.3-.9 6.2-3 8-6.1.7-1.05-.2-1.7-1.2-1l-1.7 1.1 1.2-2.6c.5-1.25-.6-1.8-1.4-.8l-2.2 3.05.2-1.81c.1-1.04-1.2-1.32-1.59-.33l-1 2.7-1.1 1.1c-2.66 2-.98 4.89.79 4.69Z"/></svg><span>Hugging Face</span></a><a class="profile" href="https://www.linkedin.com/in/han-hu-93a528273/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/><path fill="var(--bg)" d="M4.4 9.5h3.2V20H4.4ZM6 4.2a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 1 0 0-3.7ZM10 9.5h3.1v1.43h.04c.44-.84 1.49-1.72 3.08-1.72 3.3 0 3.89 2.18 3.89 5.01V20h-3.22v-5.12c0-1.22-.02-2.8-1.71-2.8-1.72 0-1.95 1.33-1.95 2.72V20H10Z"/></svg><span>LinkedIn</span></a></div>
+ <a class="circle" href="#top" aria-label="Back to top"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+</div></footer>
+</body>
+</html>

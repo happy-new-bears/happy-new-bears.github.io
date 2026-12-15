@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Han Hu · Computer Vision &amp; Multimodal AI</title>
+<meta name="description" content="Han Hu studies multimodal generation, long-form video understanding and self-supervised multimodal representation learning. Open to AI for Science collaborations.">
+<link rel="icon" href="assets/art/sun.svg" type="image/svg+xml">
+<script>try { if (localStorage.getItem('han-theme')==='dark') document.documentElement.dataset.theme='dark' } catch(e) {}</script>
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+<script defer src="assets/motion/poses.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="rabbit.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head">
+ <div class="wrap bar">
+  <a class="brand" href="#about"><img src="assets/art/sun.svg" alt="" width="40" height="40">Han Hu</a>
+  <nav id="nav" aria-label="Main"><a href="#about" aria-current="location">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#beyond">Beyond Research</a></nav>
+  <div class="head-buttons">
+   <button type="button" id="theme" class="circle" aria-label="Switch to dark theme"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+   <button type="button" id="menu" class="circle" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="content" class="wrap">
+<section id="about" aria-labelledby="intro">
+ <div class="bio">
+  <h1 id="intro">Hi, I’m <span>Han Hu<svg class="swirl" viewBox="0 0 230 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15Q72 -2 224 9 Q182 9 146 17 M24 15Q117 0 222 9" stroke="currentColor" fill="none" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span>!</h1>
+  <p>I’m a PhD candidate in Computer Science at the <strong>University of Birmingham</strong> and a visiting PhD researcher at <strong>Singapore Management University</strong>. I expect to graduate in <strong>July 2027</strong>.</p>
+  <p>I study <strong>multimodal generation</strong>, <strong>long-form video understanding</strong> and <strong>self-supervised multimodal representation learning</strong>. My models generate 3D dance from music, score figure skating routines and locate sound sources in video.</p>
+  <p>I’d love to collaborate on AI for Science projects.</p>
+  <p class="availability"><span></span>Open to research scientist roles in Singapore</p>
+  <div class="contact"><a class="mail" href="mailto:huhan.opt@gmail.com"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Email me</a><a class="profile" href="https://scholar.google.com/citations?user=UJRtTJ0AAAAJ" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="m12 .4 12 10-4.8 4.1a7.65 7.65 0 0 0-14.4 0L0 10.4Z"/><circle cx="12" cy="16.75" r="6.5" fill="currentColor"/></svg><span>Scholar</span></a><a class="profile" href="https://github.com/happy-new-bears" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M12 .85A11.37 11.37 0 0 0 8.4 23c.57.1.78-.25.78-.55l-.02-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.33-1.27-1.68-1.27-1.68-1.03-.7.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.67 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.54-.29-5.2-1.26-5.2-5.62 0-1.24.44-2.26 1.18-3.06-.12-.28-.51-1.44.11-3.01 0 0 .97-.3 3.14 1.17a11 11 0 0 1 5.7 0c2.17-1.47 3.12-1.17 3.12-1.17.63 1.57.24 2.73.12 3.01.75.8 1.18 1.82 1.18 3.06 0 4.37-2.67 5.33-5.21 5.62.41.35.77 1.04.77 2.1l-.02 3.14c0 .3.21.66.8.55A11.37 11.37 0 0 0 12 .85Z"/></svg><span>GitHub</span></a><a class="profile" href="https://huggingface.co/happy-new-bears" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><circle cx="12" cy="11.6" r="9.6" fill="#ffd54f" stroke="#efb03e"/><path d="M7.5 9.6q.9-2.7 2-.4m5.1 0q1.1-2.4 2 .4M8.5 12c1.8 1.35 5.15 1.32 7 0q-3.4 6-7 0" stroke="#48372e" fill="#48372e" stroke-width="1.3" stroke-linecap="round"/><path fill="#ffcf4c" stroke="#c88b24" stroke-width=".8" d="M8.6 22.1c-4.3-.9-6.2-3-8-6.1-.7-1.05.2-1.7 1.2-1l1.7 1.1-1.2-2.6c-.5-1.25.6-1.8 1.4-.8l2.2 3.05-.2-1.81c-.1-1.04 1.2-1.32 1.59-.33l1 2.7 1.1 1.1c2.66 2 .98 4.89-.79 4.69ZM15.4 22.1c4.3-.9 6.2-3 8-6.1.7-1.05-.2-1.7-1.2-1l-1.7 1.1 1.2-2.6c.5-1.25-.6-1.8-1.4-.8l-2.2 3.05.2-1.81c.1-1.04-1.2-1.32-1.59-.33l-1 2.7-1.1 1.1c-2.66 2-.98 4.89.79 4.69Z"/></svg><span>Hugging Face</span></a><a class="profile" href="https://www.linkedin.com/in/han-hu-93a528273/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/><path fill="var(--bg)" d="M4.4 9.5h3.2V20H4.4ZM6 4.2a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 1 0 0-3.7ZM10 9.5h3.1v1.43h.04c.44-.84 1.49-1.72 3.08-1.72 3.3 0 3.89 2.18 3.89 5.01V20h-3.22v-5.12c0-1.22-.02-2.8-1.71-2.8-1.72 0-1.95 1.33-1.95 2.72V20H10Z"/></svg><span>LinkedIn</span></a></div>
+ </div>
+ <div class="portrait">
+  <button type="button" class="hero-photo" aria-label="Animate the rabbit’s eyes and ears">
+   <img fetchpriority="high" width="460" height="460" src="assets/art/rabbit.jpg" alt="Han Hu’s GitHub avatar, a white rabbit peeking over a blue flowerpot">
+   <canvas id="gaze" width="460" height="460" aria-hidden="true"></canvas>
+  </button>
+  <a class="little-dancer" href="#beyond" aria-label="Explore three dance styles in Beyond Research"><canvas width="310" height="330" aria-hidden="true" id="echo"></canvas></a>
+  <svg class="scribbles" viewBox="0 0 470 400" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+   <g stroke="#ed922f" stroke-width="3.2" fill="#ffce52">
+    <path d="M127 43q2 16 13 18-13 3-15 17 0-14-13-17 13-5 15-18z"/>
+    <path d="M410 254q2 19 15 21-15 3-18 21-2-17-16-21 17-4 19-21z"/>
+    <path d="M436 238q0 9 8 11-8 0-10 9-1-8-8-11 8-1 10-9z"/>
+   </g>
+   <path d="M88 103v15m-7-7 15-1" stroke="#ec8347" stroke-width="4"/>
+   <path d="M83 271l-2 14m-5-9 12 3" stroke="#ec8347" stroke-width="4"/>
+   <path d="M142 338C94 381 41 338 67 309c25-26 43 23-1 29-29 4-52-23-52-51" stroke="#dfac7b" stroke-width="2" stroke-dasharray="5 7"/>
+   <g transform="translate(394 53) rotate(12)" stroke="#ec7d35" stroke-width="4.5">
+    <path d="M7 40Q4 22 3 7L35-5 39 24M4 12 35 0"/>
+    <path d="M6 40c-1 7-17 11-16 2s15-10 16-2M39 24c1 12-20 12-15 3 3-5 10-8 15-3" fill="#f59249"/>
+   </g>
+   <g transform="translate(415 159) rotate(13) scale(.88)" stroke="#538fba" stroke-width="3.3">
+    <path d="M8 1Q18-1 39 1Q45 1 44 7L44 26Q45 32 38 32L6 33Q0 33 1 27L1 6Q0 1 8 1Z" fill="#c7e4ef"/>
+    <path d="m45 11 13-8q3-2 3 2l-1 23-15-7" fill="#acd2e9"/><path d="m17 9 1 15 12-8Z" fill="#fffaf1" stroke-width="2.5"/>
+   </g>
+   <path d="M330 46q5-7 6-13m3 21 15-12m-11 23 13-3" stroke="#ee9b36" stroke-width="4.4"/>
+  </svg>
+ </div>
+</section>
+<section id="research" class="part" aria-labelledby="featured">
+ <div class="split heading"><h2 id="featured">Featured Research<svg class="rays" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 19Q9 13 10 5 M16 24L30 11 M22 33L35 30" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></h2>
+  <div class="slider-buttons"><span class="project-range" aria-hidden="true"></span><button class="circle" id="prev" aria-label="Previous project"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><button class="circle" id="next" aria-label="Next project"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
+ </div>
+ <div class="carousel" role="region" aria-label="Featured research projects">
+ <article class="project" data-index="0">
+  <div class="cover art0"><span class="venue">3DV 2027</span><video preload="none" muted playsinline src="assets/motion/dance.mp4" poster="assets/motion/dance.webp" aria-label="Three examples of generated dance"></video><button class="quick" aria-label="Play ten-second dance preview"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="project-copy"><h3><a href="dance.html">Music-Driven 3D Dance<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3><p>How can a model follow the music and still dance in a recognisable style?</p></div>
+ </article>
+ <article class="project" data-index="1">
+  <div class="cover art1"><span class="venue">AAAI 2027</span></div>
+  <div class="project-copy"><h3><button type="button" data-detail="proj1" aria-haspopup="dialog">Spot, Spell, Score<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></h3><p>Finding and scoring individual elements in a full figure skating programme.</p></div>
+ </article>
+ <article class="project" data-index="2">
+  <div class="cover art2"><span class="venue">ECCV 2026</span></div>
+  <div class="project-copy"><h3><button type="button" data-detail="proj2" aria-haspopup="dialog">Whence the Voice?<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></h3><p>Locating two simultaneous sounds in video without hand-labelled regions.</p></div>
+ </article>
+ <article class="project" data-index="3">
+  <div class="cover art3"><span class="venue">BMVC 2025</span></div>
+  <div class="project-copy"><h3><button type="button" data-detail="proj3" aria-haspopup="dialog">Audio-Visual Separation<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></h3><p>Using visual cues to isolate individual instruments in a mixture.</p></div>
+ </article>
+ </div>
+ <div class="slide-controls">
+  <div class="dots" role="group" aria-label="Show project position"></div>
+  <button type="button" id="rotation" hidden aria-label="Pause automatic scrolling">
+   <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path d="M5 3v14l12-7z"/></svg>
+  </button>
+ </div>
+ <span class="sr" role="status" id="current"></span>
+</section>
+<section id="publications" class="part" aria-labelledby="publications-heading">
+ <div class="split heading"><h2 id="publications-heading">Publications<svg class="rays" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 19Q9 13 10 5 M16 24L30 11 M22 33L35 30" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></h2><a class="go" href="https://scholar.google.com/citations?user=UJRtTJ0AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ <div class="filters" role="group" aria-label="Filter publications by topic"><button data-filter="0" aria-pressed="true">All papers</button><button data-filter="1" aria-pressed="false">Generation & video</button><button data-filter="2" aria-pressed="false">Audio-visual learning</button><button data-filter="3" aria-pressed="false">AI for Science</button></div><p class="report"><span id="pub-count" role="status">11 papers published or accepted</span> <span>* Equal contribution</span></p><div class="group" data-group="1"><h3>Multimodal Generation &amp; Long-Form Video Understanding</h3><article class="pub">
+  <span class="where">3DV 2027</span>
+  <div><h4><a class="" href="dance.html">From Genre Conditioning to Genre-Structured Routing for Music-Driven 3D Dance Generation</a></h4><p class="authors"><strong>Han Hu</strong>, Dongheng Lin, Jianbo Jiao</p></div>
+  <div class="resources"><a class="" href="dance.html">Project<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+ </article><article class="pub">
+  <span class="where">AAAI 2027</span>
+  <div><h4><a class="" href="https://happy-new-bears.github.io/spot-spell-score/" target="_blank" rel="noopener noreferrer">Spot, Spell, Score: Rule-Aligned Fine-Grained Figure Skating Assessment</a></h4><p class="authors"><strong>Han Hu</strong>, Dongheng Lin, Jianbo Jiao</p></div>
+  <div class="resources"><a class="" href="https://happy-new-bears.github.io/spot-spell-score/" target="_blank" rel="noopener noreferrer">Project<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://github.com/happy-new-bears/spot-spell-score" target="_blank" rel="noopener noreferrer">Code<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://huggingface.co/happy-new-bears/spot-spell-score" target="_blank" rel="noopener noreferrer">Models<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://huggingface.co/datasets/happy-new-bears/spot-spell-score-features" target="_blank" rel="noopener noreferrer">Dataset<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </article></div><div class="group" data-group="2"><h3>Audio-Visual Perception &amp; Visual Representation Learning</h3><article class="pub">
+  <span class="where">ECCV 2026</span>
+  <div><h4><a class="" href="https://happy-new-bears.github.io/scav-project-page/" target="_blank" rel="noopener noreferrer">Whence the Voice? Self-supervised Dual-source Audio-Visual Localisation via Selective Convergence</a></h4><p class="authors"><strong>Han Hu</strong>*, Dongheng Lin*, Yuqi Hou, Haotian Li, Hyung Jin Chang, Jianbo Jiao</p></div>
+  <div class="resources"><a class="" href="https://happy-new-bears.github.io/scav-project-page/" target="_blank" rel="noopener noreferrer">Project<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://arxiv.org/abs/2608.05816" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://github.com/happy-new-bears/SCAV" target="_blank" rel="noopener noreferrer">Code<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </article><article class="pub">
+  <span class="where">ICPR 2026 Workshop</span>
+  <div><h4><a class="" href="https://arxiv.org/abs/2607.22847" target="_blank" rel="noopener noreferrer">Gaze-Anchored Social Net: Decoding Implicit Relations via Joint Modeling</a></h4><p class="authors">Yuqi Hou, Zhuo Chen, <strong>Han Hu</strong>, Je Woo Kim, Jianbo Jiao, Hyung Jin Chang</p></div>
+  <div class="resources"><a class="" href="https://arxiv.org/abs/2607.22847" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </article><article class="pub">
+  <span class="where">BMVC 2025</span>
+  <div><h4><a class="" href="https://happy-new-bears.github.io/hfra-audiosep/" target="_blank" rel="noopener noreferrer">Audio-Visual Separation with Hierarchical Fusion and Representation Alignment</a></h4><p class="authors"><strong>Han Hu</strong>*, Dongheng Lin*, Qiming Huang, Yuqi Hou, Hyung Jin Chang, Jianbo Jiao</p></div>
+  <div class="resources"><a class="" href="https://happy-new-bears.github.io/hfra-audiosep/" target="_blank" rel="noopener noreferrer">Project<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://bmvc2025.bmva.org/proceedings/493/" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://github.com/happy-new-bears/AVSep-HFRA" target="_blank" rel="noopener noreferrer">Code<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </article><article class="pub">
+  <span class="where">TMLR 2025</span>
+  <div><h4><a class="" href="https://openreview.net/forum?id=f1MYOG4iDG" target="_blank" rel="noopener noreferrer">What Time Tells Us? An Explorative Study of Time Awareness Learned from Static Images</a></h4><p class="authors">Dongheng Lin*, <strong>Han Hu</strong>*, Jianbo Jiao</p></div>
+  <div class="resources"><a class="" href="https://openreview.net/forum?id=f1MYOG4iDG" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </article><article class="pub">
+  <span class="where">ICLR 2025</span>
+  <div><h4><a class="" href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/17c89f4c14a4aa238616c126f5af19bb-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Revisit the Open Nature of Open Vocabulary Semantic Segmentation</a></h4><p class="authors">Qiming Huang, <strong>Han Hu</strong>, Jianbo Jiao</p></div>
+  <div class="resources"><a class="" href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/17c89f4c14a4aa238616c126f5af19bb-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </article></div><div class="group" data-group="3"><h3>AI for Science &amp; Interdisciplinary Research</h3><article class="pub">
+  <span class="where">ISPRS IJGI 2023</span>
+  <div><h4><a class="" href="https://www.mdpi.com/2220-9964/12/10/409" target="_blank" rel="noopener noreferrer">Large-Scale Automatic Identification of Industrial Vacant Land</a></h4><p class="authors">Yihao Sun, <strong>Han Hu</strong>, Yawen Han, Ziyan Wang, Xiaodi Zheng</p></div>
+  <div class="resources"><a class="" href="https://www.mdpi.com/2220-9964/12/10/409" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </article><article class="pub">
+  <span class="where">Electronic Imaging 2020</span>
+  <div><h4><a class="" href="https://library.imaging.org/ei/articles/32/14/art00014" target="_blank" rel="noopener noreferrer">2D Label Free Microscopy Imaging Analysis Using Machine Learning</a></h4><p class="authors"><strong>Han Hu</strong>, Yang Lei, Daisy Xin, Viktor Shkolnikov, Steven Barcelo, Jan Allebach, Edward J. Delp</p></div>
+  <div class="resources"><a class="" href="https://library.imaging.org/ei/articles/32/14/art00014" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </article><article class="pub">
+  <span class="where">Nature Communications 2019</span>
+  <div><h4><a class="" href="https://www.nature.com/articles/s41467-019-08969-6" target="_blank" rel="noopener noreferrer">Monolithic Lithium Niobate Photonic Circuits for Kerr Frequency Comb Generation and Modulation</a></h4><p class="authors">Cheng Wang, Mian Zhang, Mengjie Yu, Rongrong Zhu, <strong>Han Hu</strong>, Marko Lončar</p></div>
+  <div class="resources"><a class="" href="https://www.nature.com/articles/s41467-019-08969-6" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </article><article class="pub">
+  <span class="where">CLEO 2018</span>
+  <div><h4><a class="" href="https://opg.optica.org/abstract.cfm?uri=CLEO_SI-2018-SW4M.3" target="_blank" rel="noopener noreferrer">On-Chip Kerr Frequency Comb Generation in Lithium Niobate Microresonators</a></h4><p class="authors">Cheng Wang, Mian Zhang, Rongrong Zhu, <strong>Han Hu</strong>, Hongsheng Chen, Marko Lončar</p></div>
+  <div class="resources"><a class="" href="https://opg.optica.org/abstract.cfm?uri=CLEO_SI-2018-SW4M.3" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </article><div class="review">AI for Science <span>Manuscript under review</span></div></div></section>
+<section id="experience" class="part" aria-labelledby="xp-heading">
+ <div class="heading"><h2 id="xp-heading">Experience<svg class="rays" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 19Q9 13 10 5 M16 24L30 11 M22 33L35 30" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></h2></div>
+ <div class="xp"><div><h3>Education &amp; visits</h3><article><h4>University of Birmingham</h4><b>PhD candidate in Computer Science</b><p>Supervised by Associate Professor Jianbo Jiao and Associate Professor Hyung Jin Chang.</p></article><article><h4>Singapore Management University</h4><b>Visiting PhD Researcher</b><p>I work with Associate Professor Shengfeng He on multimodal and embodied AI.</p></article><article><h4>Zhejiang University</h4><b>BEng in Optoelectronic Information Science and Engineering</b><p>Minor in Advanced Engineering Education. Outstanding Graduate and First-Class Scholarship recipient.</p></article></div><div><h3>Research, teaching &amp; service</h3><article><h4>Harvard University</h4><b>Research Assistant · Marko Lončar Group</b><p>I modelled coupled oscillators and calculated how light travels through microring resonators for frequency comb generation.</p></article><article><h4><a class="" href="https://x360dataset.github.io/BinEgo-360/" target="_blank" rel="noopener noreferrer">ICCV 2025 · BinEgo-360°<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h4><b>Lead Student Organiser · Workshop &amp; Challenge</b><p>I recorded hidden test videos and wrote evaluation software for scene classification and temporal action localisation.</p></article><article><h4>University of Birmingham</h4><b>Teaching Assistant · Computer Vision and Imaging</b><p>I led labs where students implemented and debugged computer vision algorithms.</p></article></div></div></section>
+<section id="beyond" class="part" aria-labelledby="beyond-heading">
+ <div class="personal">
+  <h2 id="beyond-heading">Beyond Research<svg class="rays" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 19Q9 13 10 5 M16 24L30 11 M22 33L35 30" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></h2>
+  <p>I love street dance, especially Wang Ziqi’s hip-hop. I watch how a dancer shifts their weight, hits a beat or holds a pose.</p>
+  <p>When I work on dance generation, I often wonder how much of that style survives if you only see the joints move.</p>
+  <div class="styles" role="group" aria-label="Choose a dance style">
+   <button data-style="hiphop" aria-pressed="true">Hip-hop</button>
+   <button data-style="locking" aria-pressed="false">Locking</button>
+   <button data-style="miao" aria-pressed="false">Miao</button>
+  </div>
+  <p id="watch" role="status">Watch how the torso sways as the weight shifts from foot to foot.</p>
+  <a class="go" href="dance.html">See the 3DV project <svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+ </div>
+ <figure class="studio">
+  <div class="pair">
+   <video id="rendered" muted loop playsinline preload="metadata" src="assets/motion/groove.mp4" aria-label="Rendered Hip-hop example"></video>
+   <canvas id="skeleton" width="560" height="700" tabindex="0" aria-label="Generated 3D dance. Drag horizontally or use the left and right arrow keys to rotate. Press space to play or pause."></canvas>
+  </div>
+  <figcaption><span>FineDance render</span><span>Drag to rotate</span></figcaption>
+  <div class="transport">
+   <button id="toggle" aria-label="Pause animation" class="circle"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
+   <input id="scrub" aria-label="Dance position" type="range" min="0" max="299" step="1" value="0">
+   <button id="reset" type="button" title="Reset view">Reset view</button>
+  </div>
+ </figure>
+</section>
+</main>
+
+<dialog class="modal" id="proj1" aria-labelledby="proj1title">
+ <div class="modal-inside">
+  <div class="split"><strong>AAAI 2027</strong><button class="circle close" aria-label="Close project"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <h2 id="proj1title">Spot, Spell, Score: Rule-Aligned Fine-Grained Figure Skating Assessment</h2>
+  <p class="authors"><strong>Han Hu</strong>, Dongheng Lin, Jianbo Jiao</p>
+  <img alt="Illustration from the paper showing figure skating judges at work." src="assets/skating/judges.png" loading="lazy">
+  <p>A triple jump can last less than a second in a four-minute programme. We use Qwen3-VL features to locate each element, then match it against 205 descriptions from the skating rulebook. Each match gives us a base value for scoring.</p><div class="resources"><a class="" href="https://happy-new-bears.github.io/spot-spell-score/" target="_blank" rel="noopener noreferrer">Project<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://github.com/happy-new-bears/spot-spell-score" target="_blank" rel="noopener noreferrer">Code<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://huggingface.co/happy-new-bears/spot-spell-score" target="_blank" rel="noopener noreferrer">Models<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://huggingface.co/datasets/happy-new-bears/spot-spell-score-features" target="_blank" rel="noopener noreferrer">Dataset<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </div>
+</dialog>
+<dialog class="modal" id="proj2" aria-labelledby="proj2title">
+ <div class="modal-inside">
+  <div class="split"><strong>ECCV 2026</strong><button class="circle close" aria-label="Close project"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <h2 id="proj2title">Whence the Voice? Self-supervised Dual-source Audio-Visual Localisation via Selective Convergence</h2>
+  <p class="authors"><strong>Han Hu</strong>*, Dongheng Lin*, Yuqi Hou, Haotian Li, Hyung Jin Chang, Jianbo Jiao</p>
+  <img alt="Sound localisation heatmaps comparing earlier methods with the two outputs from SCAV." src="assets/audio-visual/scav.png" loading="lazy">
+  <p>When two things make a sound at once, which pixels go with each sound? SCAV uses the mixed audio to query different regions of a video frame. A contrastive loss teaches each audio representation to match its own region. The final two columns show the two sources located separately.</p><div class="resources"><a class="" href="https://happy-new-bears.github.io/scav-project-page/" target="_blank" rel="noopener noreferrer">Project<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://arxiv.org/abs/2608.05816" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://github.com/happy-new-bears/SCAV" target="_blank" rel="noopener noreferrer">Code<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </div>
+</dialog>
+<dialog class="modal" id="proj3" aria-labelledby="proj3title">
+ <div class="modal-inside">
+  <div class="split"><strong>BMVC 2025</strong><button class="circle close" aria-label="Close project"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <h2 id="proj3title">Audio-Visual Separation with Hierarchical Fusion and Representation Alignment</h2>
+  <p class="authors"><strong>Han Hu</strong>*, Dongheng Lin*, Qiming Huang, Yuqi Hou, Hyung Jin Chang, Jianbo Jiao</p>
+  <img alt="Plots from the paper showing how the best stage for audio and video fusion varies across instruments." src="assets/audio-visual/hfra.png" loading="lazy">
+  <p>A plucked string fades quickly. A bowed note can last much longer. We found that the best point to combine audio and video depends on how long the sound lasts. Our model fuses visual cues at several stages and aligns its audio features with a pretrained audio encoder.</p><div class="resources"><a class="" href="https://happy-new-bears.github.io/hfra-audiosep/" target="_blank" rel="noopener noreferrer">Project<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://bmvc2025.bmva.org/proceedings/493/" target="_blank" rel="noopener noreferrer">Paper<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="" href="https://github.com/happy-new-bears/AVSep-HFRA" target="_blank" rel="noopener noreferrer">Code<svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+ </div>
+</dialog>
+<footer><div class="wrap end">
+ <div class="reach"><a class="mini" href="mailto:huhan.opt@gmail.com" aria-label="Email Han"><img src="assets/art/rabbit.jpg" loading="lazy" alt=""></a>
+ <div><h2>Get in touch</h2><a href="mailto:huhan.opt@gmail.com">huhan.opt@gmail.com</a><button id="copy" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" id="copy-result" role="status"></span></div></div>
+ <div class="footer-links"><a class="profile" href="https://scholar.google.com/citations?user=UJRtTJ0AAAAJ" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="m12 .4 12 10-4.8 4.1a7.65 7.65 0 0 0-14.4 0L0 10.4Z"/><circle cx="12" cy="16.75" r="6.5" fill="currentColor"/></svg><span>Scholar</span></a><a class="profile" href="https://github.com/happy-new-bears" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M12 .85A11.37 11.37 0 0 0 8.4 23c.57.1.78-.25.78-.55l-.02-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.33-1.27-1.68-1.27-1.68-1.03-.7.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.67 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.54-.29-5.2-1.26-5.2-5.62 0-1.24.44-2.26 1.18-3.06-.12-.28-.51-1.44.11-3.01 0 0 .97-.3 3.14 1.17a11 11 0 0 1 5.7 0c2.17-1.47 3.12-1.17 3.12-1.17.63 1.57.24 2.73.12 3.01.75.8 1.18 1.82 1.18 3.06 0 4.37-2.67 5.33-5.21 5.62.41.35.77 1.04.77 2.1l-.02 3.14c0 .3.21.66.8.55A11.37 11.37 0 0 0 12 .85Z"/></svg><span>GitHub</span></a><a class="profile" href="https://huggingface.co/happy-new-bears" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><circle cx="12" cy="11.6" r="9.6" fill="#ffd54f" stroke="#efb03e"/><path d="M7.5 9.6q.9-2.7 2-.4m5.1 0q1.1-2.4 2 .4M8.5 12c1.8 1.35 5.15 1.32 7 0q-3.4 6-7 0" stroke="#48372e" fill="#48372e" stroke-width="1.3" stroke-linecap="round"/><path fill="#ffcf4c" stroke="#c88b24" stroke-width=".8" d="M8.6 22.1c-4.3-.9-6.2-3-8-6.1-.7-1.05.2-1.7 1.2-1l1.7 1.1-1.2-2.6c-.5-1.25.6-1.8 1.4-.8l2.2 3.05-.2-1.81c-.1-1.04 1.2-1.32 1.59-.33l1 2.7 1.1 1.1c2.66 2 .98 4.89-.79 4.69ZM15.4 22.1c4.3-.9 6.2-3 8-6.1.7-1.05-.2-1.7-1.2-1l-1.7 1.1 1.2-2.6c.5-1.25-.6-1.8-1.4-.8l-2.2 3.05.2-1.81c.1-1.04-1.2-1.32-1.59-.33l-1 2.7-1.1 1.1c-2.66 2-.98 4.89.79 4.69Z"/></svg><span>Hugging Face</span></a><a class="profile" href="https://www.linkedin.com/in/han-hu-93a528273/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/><path fill="var(--bg)" d="M4.4 9.5h3.2V20H4.4ZM6 4.2a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 1 0 0-3.7ZM10 9.5h3.1v1.43h.04c.44-.84 1.49-1.72 3.08-1.72 3.3 0 3.89 2.18 3.89 5.01V20h-3.22v-5.12c0-1.22-.02-2.8-1.71-2.8-1.72 0-1.95 1.33-1.95 2.72V20H10Z"/></svg><span>LinkedIn</span></a></div>
+ <a class="circle" href="#top" aria-label="Back to top"><svg aria-hidden="true" class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+</div></footer>
+</body>
+</html>
