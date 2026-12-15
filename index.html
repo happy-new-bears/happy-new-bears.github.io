@@ -168,6 +168,23 @@
   </div>
  </figure>
 </section>
+<section class="part" id="visitors" aria-labelledby="visitor-heading" hidden>
+ <div class="visitor-copy">
+  <h2 id="visitor-heading">Visitor Map<svg class="rays" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 19Q9 13 10 5 M16 24L30 11 M22 33L35 30" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></h2>
+  <p id="visitor-status" role="status">Loading recent visits…</p>
+  <a class="go" id="visitor-report" href="https://mapmyvisitors.com/web/1ca2s" target="_blank" rel="noopener noreferrer">MapMyVisitors report <svg class="i" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+  <div id="map-tools" role="group" aria-label="Map zoom" hidden>
+   <button class="circle" type="button" id="map-out" aria-label="Zoom out" disabled>−</button>
+   <output id="map-scale" aria-label="Zoom level">100%</output>
+   <button class="circle" type="button" id="map-in" aria-label="Zoom in">+</button>
+   <button class="circle" type="button" id="map-reset" aria-label="Reset map view" disabled><svg aria-hidden="true" class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 2 8"/></svg></button>
+  </div>
+ </div>
+ <div id="map-viewport" role="group" aria-label="Approximate locations of recent visits">
+  <div id="map-surface"><div id="visitor-widget"></div></div>
+ </div>
+</section>
+<script defer src="visitors.js"></script>
 </main>
 
 <dialog class="modal" id="proj1" aria-labelledby="proj1title">
