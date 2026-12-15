@@ -41,6 +41,25 @@
 #dance .dancebox-note{display:none}
 #dance .dancebox-views .pressPlay{width:clamp(42px,4.3vw,56px)}
 #gallery{width:min(100%,72cqh)}
+.galleryHead{container-type:inline-size;gap:5px}
+.bearChoice{display:flex;gap:clamp(4px,2cqw,10px);align-items:center}
+.bearChoice button{
+ display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.6cqw,8px);
+ min-width:clamp(60px,35cqw,152px);border-radius:99px;
+ height:clamp(26px,12.5cqw,47px);padding:0 clamp(6px,2.6cqw,13px);
+ font:520 clamp(12px,5.4cqw,21px)/1.1 Fredoka,sans-serif;
+ background:#fff;color:#506561;box-shadow:inset 0 0 0 1px #d6e3df;
+ transition:background .15s,color .15s,box-shadow .15s
+}
+.bearChoice img{display:block;width:clamp(16px,10.4cqw,38px);height:auto}
+.bearChoice button:hover{background:#f6f9f8}
+.bearChoice [data-bear=onetwo][aria-pressed=true]{color:#534485;background:#f1edff;box-shadow:inset 0 0 0 1.5px #9c8ccf}
+.bearChoice [data-bear=nono][aria-pressed=true]{color:#7d4526;background:#fff0df;box-shadow:inset 0 0 0 1.5px #ce9368}
+#sheetCount{white-space:nowrap}
+@container(max-width:205px){
+ .bearChoice button{padding:0 4px;gap:3px;min-width:0}
+ .galleryHead #sheetCount{font-size:11px;word-spacing:-1px}
+}
 #stickerBook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.45cqh,12px);width:100%;margin:auto}
 #stickerBook button{display:grid;place-items:center;aspect-ratio:1.12;border-radius:16px;background:#f6f4ff;box-shadow:inset 0 0 0 1px #5344850c;transition:transform .18s}
 #stickerBook button:nth-child(2n){background:#edf9f6}
@@ -52,6 +71,8 @@
 .galleryNav{display:flex;justify-content:center;align-items:center;gap:1.4em;margin-top:1.6cqh;color:#375855;font:510 17px Fredoka}
 .galleryNav button{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:#eef6f3;font:740 20px Nunito}
 .galleryNav button:hover{color:white;background:#285c53}
+#sheetLabel{flex:0 1 8.2em;text-align:center;white-space:nowrap}
+.galleryNav button{flex-shrink:0}
 #visitors .visitor-layout{display:flex;width:100%;align-items:stretch;flex-direction:column;padding:0;gap:0}
 #visitor-heading{padding-bottom:2cqh}
 #map-viewport{order:1}
@@ -209,7 +230,7 @@
  #visitor-report .visitLabel{display:none}
  #visitor-report .smallLabel{display:inline}
 }
-/* The two wide keys hold the social links. */
+/* Gallery and Friends share the wider lower row. */
 .keys button{grid-column:span 2}
 .keys button:nth-last-child(-n+2){grid-column:span 3}
 .keys button[data-hobby="friends"]{--cap:#f6f2ff;--rim:#d9d2f3}

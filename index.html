@@ -13,18 +13,19 @@
 <link rel="stylesheet" href="room.css?v=guide1">
 <link rel="stylesheet" href="shut.css">
 <link rel="stylesheet" href="visitors.css">
-<link rel="stylesheet" href="pastimes.css">
+<link rel="stylesheet" href="pastimes.css?v=two-bears">
 <script src="publications.js" defer></script>
 <script src="projects.js?v=guide1" defer></script>
 <script src="papers.js?v=scroll1" defer></script>
 <script src="assets/motion/poses.js?v=pop20261215" defer></script>
 <script src="beyond.js" defer></script>
 <script src="visitors.js?v=room20261215" defer></script>
-<script src="pastimes.js?v=visitors1" defer></script>
+<script src="albums.js?v=two-bears" defer></script>
+<script src="pastimes.js?v=two-bears" defer></script>
 <link rel="stylesheet" href="compact.css?v=guide1">
 <script src="compact.js?v=guide1" defer></script>
 <script src="demos.js" defer></script>
-<script src="room.js?v=visitors1" defer></script>
+<script src="room.js?v=two-bears" defer></script>
 <script src="invite-source.js" defer></script><script src="door.js" defer></script>
 <script src="peek-source.js" defer></script><script src="shut.js" defer></script>
 <link rel="stylesheet" href="magnets.css">
@@ -100,9 +101,15 @@
       <div id="fineDance"></div>
      </section>
      <section class="act" id="gallery" aria-label="Gallery" hidden>
-      <div class="actHead"><h2>Gallery</h2><span id="sheetCount"></span></div>
+      <div class="actHead galleryHead">
+       <div class="bearChoice" role="group" aria-label="Gallery character">
+        <button type="button" data-bear="onetwo" aria-controls="stickerBook words" aria-pressed="true"><img src="assets/gallery/onetwo.webp" alt="">Onetwo</button>
+        <button type="button" data-bear="nono" aria-controls="stickerBook words" aria-pressed="false"><img src="assets/gallery/nono.webp" alt="">Nono</button>
+       </div>
+       <span id="sheetCount"></span>
+      </div>
       <div id="stickerBook" role="group" aria-label="Select a sticker"></div>
-      <div class="galleryNav"><button type="button" id="pageBack" aria-label="Previous gallery page">←</button><span id="sheetLabel"></span><button type="button" id="pageNext" aria-label="Next gallery page">→</button></div>
+      <div class="galleryNav"><button type="button" id="pageBack" aria-label="Previous gallery page" aria-controls="stickerBook">←</button><span id="sheetLabel" aria-live="polite"></span><button type="button" id="pageNext" aria-label="Next gallery page" aria-controls="stickerBook">→</button></div>
      </section>
      <section class="act" id="friends" aria-labelledby="friendsTitle" hidden>
       <div class="actHead"><h2 id="friendsTitle">Friends</h2></div>

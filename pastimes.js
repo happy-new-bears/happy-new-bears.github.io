@@ -14,7 +14,7 @@ window.makePastimes = function(root) {
    ['visitors','Visitors',147,'visitors','Hello from Singapore! Where are you visiting from?'],
    ['piano','Piano',628,'pianoAct','Here’s a little piano piece I played. Want to listen?'],
    ['dance','Dance',1144,'danceAct',''],
-   ['gallery','Gallery',1075,'gallery','Pick a sticker and I’ll tell you what I’m up to.'],
+   ['gallery','Gallery',1075,'gallery'],
    ['friends','Friends',202,'friends','Meet a few friends of mine. Take a look at their work!']
  ];
  const styles = {
@@ -23,28 +23,9 @@ window.makePastimes = function(root) {
    locking: [1083, 'I love the sudden stops in locking. Watch the elbows.']
  };
  const styleKeys = [...root.querySelectorAll('[data-dance]')];
- const prints = [
-   [940,'Reading break','One more page. Then I’ll get up.'],
-   [1023,'Table tennis','That one caught the edge!'],
-   [147,'Out for a ride','I’ll take the long way home.'],
-   [367,'Surf’s up','Who needs a surfboard?'],
-   [1150,'At the keyboard','One more line of code before lunch.'],
-   [905,'Watermelon','I saved you a slice.'],
-   [724,'Movie time','I’ve got the screen. You bring the popcorn.'],
-   [763,'Red shades','I brought my dancing shoes. And the shades.'],
-   [1075,'Carrot hat','It’s a hat. It’s also a snack.'],
-   [18,'Coffee break','I’m on my first cup. How about you?'],
-   [1086,'Road trip','Hop in. I’ve got the tiny red car.'],
-   [466,'Ready for takeoff','Still waiting for the propeller to lift me up.'],
-   [1079,'In the kitchen','Can you pass me a bigger bowl?'],
-   [628,'On the beat','I’m counting in. Five, six, seven, eight!'],
-   [1082,'Scooter ride','Beep beep. Coming through!'],
-   [942,'Purple mood','Turns out I have these in every colour.'],
-   [1144,'Bear suit','A bear dressed up as a bear.'],
-   [202,'Hello there','You found the last sticker. Hi!']
- ];
- let current = null, sheet = 0, sayTimer;
- const perPage = 9, sheetTotal = Math.ceil(prints.length / perPage);
+ const album=galleryAlbums;
+ const tabs=[...root.querySelectorAll('[data-bear]')];
+ let current=null, sheet=0, bear='onetwo', selected=-1, sayTimer;
  function image(id) {
    const img = new Image(240,240);
    img.alt=''; img.draggable=false;
@@ -73,28 +54,96 @@ window.makePastimes = function(root) {
    if(animate&&!reduce.matches)still(id,true);
    else speaker.replaceChildren(still(id));
  }
- function fillBook() {
-   book.replaceChildren();
-   get('#sheetCount').textContent=(sheet+1)+' / '+sheetTotal;
-   get('#sheetLabel').textContent=sheet===0?'A day in stickers':'Out and about';
-   for(const [id,name,line] of prints.slice(sheet*perPage,(sheet+1)*perPage)){
-     const b=document.createElement('button');
-     b.type='button';b.title=name;b.setAttribute('aria-label',name);
-     b.setAttribute('aria-pressed','false');b.append(still(id));
-     b.onclick=()=>{
-       book.querySelectorAll('button').forEach(key=>key.setAttribute('aria-pressed',String(key===b)));
-       say(id,line,true);
+ // Load one preview sheet at a time. Only the speaking sticker needs its original GIF.
+ function galleryLine(index,animate){
+   const {cover,intro,stickers}=album[sheet][bear];
+   const [id,,line]=stickers[index]||[cover,null,intro];
+   const cell=book.children[index<0?stickers.findIndex(item=>item[0]===cover):index];
+   const poster=cell.firstChild;
+   const preview=document.createElement('canvas');
+   preview.width=preview.height=240;
+   const paint=()=>preview.getContext('2d').drawImage(poster,0,0);
+   if(cell.dataset.ready)paint();
+   else cell.addEventListener('painted',paint,{once:true});
+   clearTimeout(sayTimer);
+   words.textContent=line;
+   speaker.replaceChildren(preview);
+   if(animate&&!reduce.matches){
+     const gif=image(id);
+     gif.onload=()=>{
+       if(!speaker.contains(preview)||reduce.matches)return;
+       speaker.replaceChildren(gif);
+       sayTimer=setTimeout(()=>speaker.replaceChildren(preview),2150);
      };
-     book.append(b);
    }
  }
- function turn(step) {
-   sheet=(sheet+step+sheetTotal)%sheetTotal;
-   fillBook();
-   say(1075,pages.find(([id])=>id==='gallery')[4],false);
+ function fillBook(animate=false) {
+   const {title}=album[sheet];
+   const {stickers}=album[sheet][bear];
+   for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.bear===bear));
+   book.setAttribute('aria-label',tabs.find(tab=>tab.dataset.bear===bear).textContent+' · '+title);
+   book.replaceChildren();
+   get('#sheetCount').textContent=(sheet+1)+' / '+album.length;
+   get('#sheetLabel').textContent=title;
+   const sheetImage=new Image();
+   const cells=stickers.map(([,name],i)=>{
+     const b=document.createElement('button'),canvas=document.createElement('canvas');
+     canvas.width=canvas.height=240;
+     canvas.setAttribute('aria-hidden','true');
+     b.type='button';b.title=name;b.setAttribute('aria-label',name);
+     b.setAttribute('aria-pressed',String(selected===i));b.append(canvas);
+     b.onclick=()=>{
+       selected=i;
+       for(const cell of cells)cell.setAttribute('aria-pressed',String(cell===b));
+       galleryLine(i,true);
+     };
+     book.append(b);
+     return b;
+   });
+   function paint(i,img,x,y,w,h){
+     cells[i].firstChild.getContext('2d').drawImage(img,x,y,w,h,0,0,240,240);
+     cells[i].dataset.ready='true';
+     cells[i].dispatchEvent(new Event('painted'));
+   }
+   sheetImage.onload=()=>cells.forEach((b,i)=>paint(i,sheetImage,(i%3)*240,Math.floor(i/3)*240,240,240));
+   sheetImage.onerror=()=>stickers.forEach(([id],i)=>{
+     const img=image(id);
+     img.onload=()=>paint(i,img,0,0,img.naturalWidth,img.naturalHeight);
+   });
+   sheetImage.src='assets/gallery/'+bear+'-'+(sheet+1)+'.webp';
+   galleryLine(selected,animate);
  }
+ function saveGallery(){
+   history.replaceState(history.state,'','#dance/gallery/'+(sheet+1)+'/'+bear);
+ }
+ function turn(step) {
+   sheet=(sheet+step+album.length)%album.length;
+   selected=-1;
+   saveGallery();
+   fillBook();
+ }
+ for(const tab of tabs)tab.onclick=()=>{
+   if(tab.dataset.bear===bear)return;
+   bear=tab.dataset.bear;
+   saveGallery();
+   fillBook(true);
+ };
  get('#pageBack').onclick=()=>turn(-1);
  get('#pageNext').onclick=()=>turn(1);
+ get('#gallery').addEventListener('keydown',event=>{
+   if(event.altKey||event.ctrlKey||event.metaKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+   event.preventDefault();
+   const direction=event.key==='ArrowLeft'?-1:1;
+   if(tabs.includes(event.target)){
+     const next=tabs[direction<0?0:1];
+     next.focus({preventScroll:true});
+     next.click();
+     return;
+   }
+   const index=Array.from(book.children).indexOf(event.target);
+   turn(direction);
+   book.children[index]?.focus({preventScroll:true});
+ });
  function pause(){
    if(!piano.paused)piano.pause();
    dance.pause();
@@ -123,7 +172,7 @@ window.makePastimes = function(root) {
  };
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  window.addEventListener('pagehide',pause);
- function show(id) {
+ function show(id,galleryPage,character) {
    if(!id){
      if(current)pause();
      current=null;
@@ -141,8 +190,13 @@ window.makePastimes = function(root) {
      for(const btn of styleKeys)btn.setAttribute('aria-pressed',String(btn.dataset.dance===style));
      dance.select(style);
      say(...styles[style],fromKey);
+   }else if(key==='gallery'){
+     const index=Number(galleryPage)-1;
+     sheet=Number.isInteger(index)&&album[index]?index:0;
+     bear=character==='nono'?'nono':'onetwo';
+     selected=-1;
+     fillBook(fromKey);
    }else say(pic,line,fromKey);
-   if(key==='gallery')fillBook();
  }
  function choose(id){
    const hash='#dance/'+id;
