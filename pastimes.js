@@ -11,11 +11,11 @@ window.makePastimes = function(root) {
  const book = get('#stickerBook');
  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
  const pages = [
+   ['visitors','Visitors',147,'visitors','Hello from Singapore! Where are you visiting from?'],
    ['piano','Piano',628,'pianoAct','Here’s a little piano piece I played. Want to listen?'],
    ['dance','Dance',1144,'danceAct',''],
    ['gallery','Gallery',1075,'gallery','Pick a sticker and I’ll tell you what I’m up to.'],
-   ['friends','Friends',202,'friends','Meet a few friends of mine. Take a look at their work!'],
-   ['visitors','Visitors',147,'visitors','Hello from Singapore! Where are you visiting from?']
+   ['friends','Friends',202,'friends','Meet a few friends of mine. Take a look at their work!']
  ];
  const styles = {
    popping: [1144, 'Catch those little hits in the arms? Try turning the skeleton.'],
@@ -96,13 +96,21 @@ window.makePastimes = function(root) {
  get('#pageBack').onclick=()=>turn(-1);
  get('#pageNext').onclick=()=>turn(1);
  function pause(){
-   piano.pause();
+   if(!piano.paused)piano.pause();
    dance.pause();
  }
- piano.controls=false;
+ // A direct Piano link or the Piano key can start buffering. Only Play starts sound.
+ function preparePiano(){
+   if(piano.hasAttribute('src'))return;
+   piano.poster=piano.dataset.poster;
+   piano.preload='auto';
+   piano.src=piano.dataset.src;
+ }
  listen.onclick=()=>{
+   if(current!=='piano'||root.hidden)return;
+   if(piano.error)piano.load();
    piano.controls=true;
-   piano.play().catch(()=>{listen.hidden=false});
+   piano.play().catch(()=>{piano.controls=false;listen.hidden=false});
  };
  piano.onplay=()=>{
    if(current!=='piano'||root.hidden) piano.pause();
@@ -127,6 +135,7 @@ window.makePastimes = function(root) {
    const fromKey=current!==null;
    current=key;
    for(const section of stage.children)section.hidden=section.id!==act;
+   if(key==='piano')preparePiano();
    for(const btn of keys.children)btn.setAttribute('aria-pressed',String(btn.dataset.hobby===key));
    if(style){
      for(const btn of styleKeys)btn.setAttribute('aria-pressed',String(btn.dataset.dance===style));

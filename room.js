@@ -74,7 +74,7 @@ const panels=$$('[data-screen]');
 let active='';
 function navigate(){
  const raw=location.hash.slice(1);
- const route=raw==='beyond'?'dance':raw;
+ const route=raw.replace(/^beyond(?=\/|$)/,'dance');
  const [request,detail]=(['visitors','gallery','friends'].includes(route)?'dance/'+route:route).split('/');
  const [id,title]=pages.find(([name])=>name===request)||pages[0];
  const panel=panels.find(node=>node.dataset.screen===id);
@@ -84,7 +84,7 @@ function navigate(){
  playingPage=id==='research';playFilm();
  for(const node of panels) node.hidden=node!==panel;
  if(old!==id)panel.scrollTop=0;
- showHobby(id==='dance'?detail||'piano':null);
+ showHobby(id==='dance'?detail||'visitors':null);
 
  for(const a of $$('#dock a, #quickPages a')){
   if(a.hash==='#'+id||(id==='dance'&&a.hash==='#dance/'+detail))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');

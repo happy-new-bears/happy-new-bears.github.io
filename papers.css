@@ -8,7 +8,7 @@
 #records .rec-library {
   --venue-width: clamp(143px, 13.6cqw, 165px);
   --rec-gap: clamp(12px, 1.4cqw, 20px);
-  --rec-pad: clamp(1.5px, calc(3.5cqh - 18.9px), 10px);
+  --rec-pad: clamp(6px,1.18cqh,12px);
   height: 100%;
   display: grid;
   grid-template-rows: auto minmax(0,1fr);
@@ -34,57 +34,44 @@
   font: 750 14px/1.3 Nunito,sans-serif;
   cursor: pointer;
 }
+/* Only the citations scroll. The page title, filters and dock stay in place. */
+#records .rec-frame { min-height: 0; position: relative }
+#records .rec-rail {
+  position: absolute; inset: 0 0 0 auto; width: 4px; border-radius: 5px;
+  pointer-events: none; overflow: hidden; background: #edf5f2;
+}
+#records .rec-rail span { display: block; background: #96bfb3; border-radius: inherit }
+#records .rec-more::after {
+  content: ""; position: absolute; inset: auto 8px 0 0;
+  height: 15px; background: linear-gradient(transparent,#fff); pointer-events: none;
+}
 #records .rec-list {
+  height: 100%;
   min-height: 0;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
   scrollbar-width: thin;
-  overscroll-behavior: contain;
-  scrollbar-color: #9dbab1 transparent;
-  scroll-padding: 8px;
+  scrollbar-color: #9abfb4 #f1f7f5;
+  scrollbar-gutter: stable;
+  scroll-padding-block: 3.2em 10px;
+  padding-right: clamp(8px,1cqw,16px);
+  outline-offset: -2px;
 }
-#records .rec-list.rec-scroll { overflow-y: auto }
-#records .rec-list:has(+ .rec-pager:not([hidden])) { touch-action: pan-y pinch-zoom }
-#records .rec-pager {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 8px;
-  border-top: 1px solid var(--rec-rule);
-  padding-top: 4px;
-  color: var(--rec-muted);
-  font-size: 13.5px;
-  font-weight: 710;
-  font-variant-numeric: tabular-nums;
+@supports selector(::-webkit-scrollbar) {
+  #records .rec-list { scrollbar-width: auto; scrollbar-color: auto }
 }
-#records .rec-pager button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  gap: 7px;
-  padding: 0 6px;
-  color: var(--rec-ink);
-  font: 790 14px Nunito,sans-serif;
-  cursor: pointer;
-}
-#records .rec-pager :disabled { color: #82938e; cursor: default }
-#records .rec-pager button:not(:disabled):hover { color: var(--rec-warm) }
-#records .rec-prev { justify-self: start }
-#records .rec-next { justify-self: end }
-#records .rec-prev::before,#records .rec-next::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border: solid currentColor;
-  border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
-}
-#records .rec-prev::before { transform: rotate(-135deg) }
-#records .rec-group:not([hidden]) + .rec-group { margin-top: clamp(7px,1.45cqh,16px) }
+#records .rec-list::-webkit-scrollbar { width: 6px }
+#records .rec-list::-webkit-scrollbar-track { background: #f1f7f5; border-radius: 10px }
+#records .rec-list::-webkit-scrollbar-thumb { background: #9abfb4; border-radius: 10px }
+#records .rec-list::-webkit-scrollbar-thumb:hover { background: #598f80 }
+#records .rec-group:not([hidden]) + .rec-group { margin-top: clamp(13px,2.2cqh,22px) }
 #records .rec-group h3 {
+  position: sticky; top: 0; z-index: 1; background: #fff;
   color: #246658;
   font: 535 clamp(16px,1.55cqw,19px)/1.18 Fredoka,sans-serif;
   border-bottom: 1px solid #96b9ae;
-  padding-bottom: 4px;
+  padding-bottom: 6px;
 }
 #records .rec-paper {
   display: grid;
@@ -97,21 +84,21 @@
 #records .rec-paper + .rec-paper { border-top: 1px solid var(--rec-rule) }
 #records .rec-venue {
   color: var(--rec-warm);
-  font: 820 clamp(12.5px,1.14cqw,14px)/1.22 Nunito,sans-serif;
+  font: 820 clamp(13px,1.18cqw,14.5px)/1.22 Nunito,sans-serif;
   font-variant-numeric: tabular-nums;
   text-wrap: balance;
 }
 #records .rec-title {
   margin: 0;
   color: var(--rec-ink);
-  font: 800 clamp(14.5px,min(1.38cqw,2.62cqh),17px)/1.18 Nunito,sans-serif;
+  font: 800 clamp(15.5px,1.42cqw,17.5px)/1.25 Nunito,sans-serif;
   letter-spacing: -.006em;
   text-wrap: pretty;
 }
 #records .rec-authors {
-  margin-top: 1px;
+  margin-top: 3px;
   color: var(--rec-muted);
-  font: 570 clamp(13px,min(1.2cqw,2.28cqh),15px)/1.2 Nunito,sans-serif;
+  font: 570 clamp(13.5px,1.25cqw,15px)/1.32 Nunito,sans-serif;
 }
 #records .rec-authors :is(span,strong) { white-space: nowrap }
 #records .rec-authors strong { font-weight: 870; color: var(--rec-ink) }
@@ -145,58 +132,6 @@
   text-decoration: underline;
   text-underline-offset: .19em;
 }
-#records .rec-review {
-  border-top: 1px solid var(--rec-rule);
-  display: flex;
-  align-items: baseline;
-  gap: 4px var(--rec-gap);
-  flex-wrap: wrap;
-  padding: 5px 2px 1px;
-  font-size: 13.5px;
-  color: var(--rec-muted);
-}
-#records .rec-review strong { min-width: var(--venue-width); font-weight: 820 }
-@container library (min-width: 45em) {
-  #records .rec-library { --rec-columns: 3 }
-  #records #pubs2 { position: relative }
-  #records #pubs2 h3 { padding-right: 292px }
-  #records .rec-review {
-    position: absolute;
-    top: 0;
-    right: 2px;
-    border: 0;
-    padding: 0;
-    gap: 6px;
-    font-size: 13px;
-  }
-  #records .rec-review strong { min-width: 0 }
-  #records .rec-review strong::after { content: " ·" }
-  /* The full index shares one continuously fitted type and spacing scale.
-     Single-topic results retain their ordinary reading size. */
-  #records .rec-fitted {
-    --step: var(--rec-scale, 0);
-    --rec-pad: calc(.85px + 8.85px * var(--step) + var(--rec-extra, 0px));
-    gap: calc(5px + 11px * var(--step));
-  }
-  #records .rec-fitted .rec-group h3 {
-    font-size: calc(16px + 4.5px * var(--step));
-    padding-bottom: calc(3px + 4px * var(--step));
-  }
-  #records .rec-fitted .rec-group + .rec-group { margin-top: calc(5px + 13px * var(--step)) }
-  #records .rec-fitted .rec-title {
-    font-size: calc(14px + 4.5px * var(--step));
-    line-height: calc(1.15 + .08 * var(--step));
-  }
-  #records .rec-fitted .rec-authors {
-    font-size: calc(13px + 3px * var(--step));
-    margin-top: calc(1px + 2px * var(--step));
-    line-height: calc(1.19 + .09 * var(--step));
-  }
-  #records .rec-fitted .rec-venue { font-size: calc(12.5px + 2.5px * var(--step)) }
-  #records .rec-fitted .rec-links { column-gap: calc(11px + 5px * var(--step)) }
-  #records .rec-fitted .rec-links a { font-size: calc(13px + 2px * var(--step)) }
-  #records .rec-fitted .rec-review { font-size: calc(13px + 1.5px * var(--step)) }
-}
 @container library (min-width: 45em) and (max-width: 1079px) {
   #records .rec-library { --venue-width: 133px; --rec-gap: 11px }
   #records .rec-links { column-gap: 11px }
@@ -221,7 +156,7 @@
   #records .rec-equal { order: 3; width: 100% }
   #records .rec-group h3 { font-size: 17px; line-height: 1.26; padding-bottom: 6px }
   #records .rec-group:not([hidden]) + .rec-group { margin-top: 14px }
-  #records .rec-paper { grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 0 10px; padding: 4px 0 9px }
+  #records .rec-paper { grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 0 10px }
   #records .rec-venue { font-size: 13px; max-width: 145px }
   #records .rec-cite { grid-column: 1 / -1; grid-row: 2 }
   #records .rec-title { line-height: 1.28 }
@@ -229,6 +164,15 @@
   #records .rec-links { grid-row: 1; justify-content: flex-end; gap: 0 13px; margin-top: 0 }
   #records .rec-links a { min-height: 31px; font-size: 13px; color: #246658; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #98bcb3 }
   #records .rec-links a::after { display: none }
-  #records .rec-review { padding: 10px 0 }
-  #records .rec-review strong { min-width: 0 }
+  #records .rec-list { padding-right: 6px; scroll-padding-top: 5em }
+  #records .rec-paper { padding: 7px 0 13px }
+  #records .rec-group h3 { padding-top: 3px }
+  #records .rec-links { row-gap: 1px }
+}
+@container library (max-width: 345px) {
+  #records .rec-paper { display: flex; flex-direction: column; align-items: stretch; gap: 5px }
+  #records .rec-links { justify-content: start; gap: 0 13px }
+  #records .rec-links a { min-height: 25px }
+  #records .rec-venue { max-width: none }
+  #records .rec-bar h2 { font-size: 22px }
 }

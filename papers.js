@@ -46,161 +46,61 @@
     return row;
   }
 
-  let resize, refitFonts;
   window.renderRecords = function renderRecords() {
-    resize?.disconnect();
-    if (refitFonts) document.fonts.removeEventListener('loadingdone', refitFonts);
     const root = document.getElementById('records');
-    const groups = window.HAN_PAPERS;
     const library = el('section', 'rec-library');
     const bar = el('div', 'rec-bar');
     const title = el('h2', '', 'Publications');
-    const list = el('div', 'rec-list');
-    const select = el('select', 'rec-filter');
-    const count = groups.reduce((sum, group) => sum + group.items.length, 0);
-    const shortNames = ['Generation & video', 'Audio-visual learning', 'AI for Science'];
-
     title.id = 'rec-heading';
     library.setAttribute('aria-labelledby', title.id);
+    const list = el('div', 'rec-list');
     list.id = 'rec-catalogue';
+    list.setAttribute('role', 'region');
+    list.setAttribute('aria-label', 'Papers by research area');
+    list.tabIndex = 0;
+    const select = el('select', 'rec-filter');
     select.setAttribute('aria-label', 'Filter publications by topic');
     select.setAttribute('aria-controls', list.id);
+    const groups = window.HAN_PAPERS;
+    const count = groups.reduce((n, group) => n + group.items.length, 0);
+    const topics = ['Generation & video', 'Audio-visual learning', 'AI for Science'];
     select.add(new Option('All ' + count + ' papers', 'all'));
     bar.append(title, el('p', 'rec-equal', '* Equal contribution'), select);
 
-    groups.forEach(({ label, items }, index) => {
+    const sections = groups.map(({label,items}, index) => {
       const section = el('section', 'rec-group');
       section.id = 'pubs' + index;
-      section.append(el('h3', '', label));
-      for (const paper of items) section.append(publication(paper));
-      if (index === 2) {
-        const review = el('p', 'rec-review');
-        review.append(el('strong', '', 'AI for Science'), 'Manuscript under review');
-        section.append(review);
-      }
-      select.add(new Option(shortNames[index] || label, section.id));
+      section.append(el('h3', '', label), ...items.map(publication));
+      select.add(new Option(topics[index] || label, section.id));
       list.append(section);
+      return section;
     });
-    const pager = el('div', 'rec-pager');
-    const previous = el('button', 'rec-prev', 'Previous');
-    const next = el('button', 'rec-next', 'Next');
-    const status = el('span', 'rec-status');
-    pager.setAttribute('role', 'group');
-    pager.setAttribute('aria-label', 'Publication pages');
-    for (const button of [previous, next]) {
-      button.type = 'button';
-      button.setAttribute('aria-controls', list.id);
-    }
-    status.setAttribute('role', 'status');
-    status.setAttribute('aria-atomic', 'true');
-    pager.append(previous, status, next);
-    pager.hidden = true;
-    library.append(bar, list, pager);
+    select.addEventListener('change', () => {
+      for (const group of sections) group.hidden = select.value !== 'all' && group.id !== select.value;
+      list.scrollTop = 0;
+    });
+    // Some systems hide the native thumb until the first scroll.
+    const rail = el('div', 'rec-rail');
+    rail.setAttribute('aria-hidden', 'true');
+    const thumb = el('span');
+    rail.append(thumb);
+    const frame = el('div', 'rec-frame');
+    frame.append(list, rail);
+    library.append(bar, frame);
     root.replaceChildren(library);
-
-    const entries = [...list.querySelectorAll('.rec-paper')];
-    const sections = [...list.children];
-    let pages = [];
-    let current = 0;
-
-    function display(rows) {
-      for (const row of entries) row.hidden = !rows.includes(row);
-      for (const section of sections) section.hidden = !rows.some(row => row.parentNode === section);
-    }
-
-    function turn(index) {
-      if (index < 0 || index >= pages.length) return;
-      current = index;
-      const rows = pages[index];
-      display(rows);
-      previous.disabled = index === 0;
-      next.disabled = index === pages.length - 1;
-      status.textContent = 'Page ' + (index + 1) + ' of ' + pages.length;
-      list.scrollTop = 0;
-      list.classList.toggle('rec-scroll', rows.length === 1 && list.scrollHeight > list.clientHeight);
-    }
-
-    function fitIndex() {
-      library.classList.add('rec-fitted');
-      library.style.setProperty('--rec-extra', '0px');
-      const last = sections[sections.length - 1];
-      function remaining(scale) {
-        library.style.setProperty('--rec-scale', scale);
-        return list.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom;
+    function indicateScroll() {
+      const {clientHeight, scrollHeight, scrollTop} = list;
+      rail.hidden = !clientHeight || scrollHeight <= clientHeight + 1 || list.offsetWidth > list.clientWidth;
+      if (!rail.hidden) {
+        const ratio = clientHeight / scrollHeight;
+        thumb.style.height = (100 * ratio) + '%';
+        thumb.style.transform = 'translateY(' + (ratio * scrollTop) + 'px)';
       }
-      // Measure the final row rather than scrollHeight, which includes unused space.
-      let low = 0;
-      let high = 1;
-      if (remaining(low) < 0) return;
-      if (remaining(high) >= 1) low = high;
-      else for (let i = 0; i < 8; i++) {
-        const mid = (low + high) / 2;
-        if (remaining(mid) >= 1) low = mid;
-        else high = mid;
-      }
-      // A title wrapping onto a second line may leave room between size steps.
-      const extra = Math.min(16, Math.max(0, remaining(low) - 1) / (2 * entries.length));
-      library.style.setProperty('--rec-extra', extra + 'px');
+      frame.classList.toggle('rec-more', scrollHeight - scrollTop > clientHeight + 2);
     }
-
-    function layout(reset = false) {
-      if (!library.offsetWidth || !library.offsetHeight) return;
-      const first = reset ? null : pages[current]?.[0];
-      const filtered = entries.filter(row => select.value === 'all' || row.parentNode.id === select.value);
-      pager.hidden = true;
-      list.classList.remove('rec-scroll');
-      library.classList.remove('rec-fitted');
-      display(filtered);
-      list.scrollTop = 0;
-      if (select.value === 'all' && getComputedStyle(library).getPropertyValue('--rec-columns').trim() === '3') fitIndex();
-      pages = [filtered];
-      if (list.scrollHeight > list.clientHeight) {
-        // Measure whole citations with their real section headings, links and fonts.
-        library.classList.remove('rec-fitted');
-        pager.hidden = false;
-        pages = [[]];
-        for (const row of filtered) {
-          const page = pages[pages.length - 1];
-          page.push(row);
-          display(page);
-          if (page.length > 1 && list.scrollHeight > list.clientHeight) {
-            pages.push([page.pop()]);
-          }
-        }
-        pager.hidden = pages.length === 1;
-      }
-      turn(Math.max(0, pages.findIndex(page => page.includes(first))));
-    }
-
-    previous.addEventListener('click', () => turn(current - 1));
-    next.addEventListener('click', () => turn(current + 1));
-    select.addEventListener('change', () => layout(true));
-    library.addEventListener('keydown', event => {
-      if (pager.hidden || event.target === select || event.metaKey || event.altKey || event.ctrlKey) return;
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      turn(current + (event.key === 'ArrowRight' ? 1 : -1));
-      if (list.contains(event.target)) list.querySelector('.rec-paper:not([hidden]) a')?.focus({ preventScroll: true });
-    });
-    let touch;
-    list.addEventListener('touchstart', event => {
-      touch = event.touches.length === 1 ? event.touches[0] : null;
-    }, { passive: true });
-    list.addEventListener('touchend', event => {
-      if (!touch || event.touches.length || pager.hidden) return;
-      const end = event.changedTouches[0];
-      const dx = end.clientX - touch.clientX;
-      const dy = end.clientY - touch.clientY;
-      touch = null;
-      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        turn(current + (dx < 0 ? 1 : -1));
-      }
-    }, { passive: true });
-    resize = new ResizeObserver(() => layout());
-    resize.observe(library);
-    refitFonts = () => layout();
-    document.fonts.addEventListener('loadingdone', refitFonts);
-    document.fonts.ready.then(refitFonts);
-    layout();
+    const size = new ResizeObserver(indicateScroll);
+    [list, ...sections].forEach(node => size.observe(node));
+    list.addEventListener('scroll', indicateScroll, {passive: true});
+    indicateScroll();
   };
 })();
